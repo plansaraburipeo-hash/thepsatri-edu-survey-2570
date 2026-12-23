@@ -4,219 +4,227 @@
   <meta charset="UTF-8" />
   <base target="_top" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="แบบเสนอสภาพปัญหาและความต้องการด้านการศึกษา (มรภ.เทพสตรี) ประจำปีงบประมาณ พ.ศ. 2571 สำหรับโรงเรียนเอกชนในสังกัดสำนักงานศึกษาธิการจังหวัดสระบุรี" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>แบบสำรวจข้อมูลด้านการศึกษา (มรภ.เทพสตรี) - ศธจ.สระบุรี</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --primary: #1e3a8a; --accent: #0f766e; --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; }
+    :root { --primary: #1e3a8a; --accent: #0f766e; --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --danger: #b91c1c; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Prompt', 'Sarabun', sans-serif; background: var(--bg); color: #0f172a; }
+    body { margin: 0; font-family: 'Prompt', 'Sarabun', sans-serif; background: var(--bg); color: #0f172a; line-height: 1.5; }
     .wrap { max-width: 1020px; margin: 24px auto; padding: 0 16px 48px; }
-    .hero { background: linear-gradient(135deg, #1e3a8a, #0f766e); color: #fff; padding: 24px; border-radius: 14px; }
-    .hero h1 { margin: 0 0 8px; font-size: 1.35rem; }
-    .hero p { margin: 4px 0; font-size: 0.92rem; opacity: 0.95; }
-    .hero a { color: #fde68a; word-break: break-all; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
-    .stat { background: var(--card); border-radius: 12px; padding: 14px; border: 1px solid var(--border); }
-    .stat .num { font-size: 1.5rem; font-weight: 600; color: var(--primary); }
+    .hero { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; padding: 24px; border-radius: 14px; margin-bottom: 16px; }
+    .hero h1 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.4; }
+    .hero p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.95; }
     .card { background: var(--card); border-radius: 14px; padding: 22px; border: 1px solid var(--border); margin-bottom: 16px; }
     h2 { margin: 0 0 14px; font-size: 1.1rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
     .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    label { display: block; font-size: 0.9rem; font-weight: 500; margin: 10px 0 4px; }
-    input[type="text"], input[type="number"], textarea, select {
-      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: #fff;
+    label, .group-label { display: block; font-size: 0.9rem; font-weight: 500; margin: 10px 0 4px; }
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 0.92rem; background: #fff; color: #0f172a;
     }
-    textarea { min-height: 78px; }
-    .checks label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin: 6px 0; cursor: pointer; }
-    .checks > label:first-child { font-weight: 500; cursor: default; }
+    input[type="text"]:focus, input[type="tel"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+      outline: 2px solid #93c5fd; border-color: #2563eb;
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    .checks { padding: 4px 8px; border-radius: 8px; border: 1px solid transparent; transition: border-color 0.15s, background-color 0.15s; }
+    .checks.group-invalid { border-color: #fca5a5; background: #fef2f2; }
+    .checks label { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin: 7px 0; cursor: pointer; }
+    .checks input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+    .field-invalid { border-color: var(--danger) !important; background: #fef2f2 !important; }
     .table-wrap { width: 100%; overflow-x: auto; margin-top: 8px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 720px; }
     th, td { border: 1px solid var(--border); padding: 6px; text-align: center; vertical-align: middle; }
     th { background: #eff6ff; color: var(--primary); font-weight: 600; }
     td input {
-      width: 100%; min-width: 58px; padding: 6px 6px; font-size: 0.84rem; text-align: center;
-      border: 1px solid var(--border); border-radius: 6px; font-family: inherit; background: #fff;
+      width: 100%; min-width: 58px; padding: 6px; font-size: 0.84rem; text-align: center;
+      border: 1px solid var(--border); border-radius: 6px; font-family: inherit; background: #fff; color: #0f172a;
     }
     td input:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
     .col-action { width: 64px; white-space: nowrap; }
     .empty-row td { color: #64748b; padding: 12px; font-size: 0.85rem; background: #f8fafc; }
     .btn { border: none; border-radius: 9px; padding: 10px 16px; font-family: inherit; font-weight: 500; cursor: pointer; transition: opacity 0.15s; }
     .btn:hover { opacity: 0.9; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:focus-visible, .btn-del:focus-visible, input[type="checkbox"]:focus-visible {
+      outline: 3px solid #2563eb; outline-offset: 2px;
+    }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-add { background: #e2e8f0; color: #0f172a; margin-top: 8px; }
     .btn-del {
-      border: 1px solid #fecaca; background: #fee2e2; color: #b91c1c;
+      border: 1px solid #fecaca; background: #fee2e2; color: var(--danger);
       border-radius: 6px; padding: 5px 10px; font-family: inherit; font-size: 0.8rem;
       font-weight: 500; cursor: pointer; white-space: nowrap;
     }
     .btn-del:hover { background: #fecaca; }
     .btn-submit { background: var(--primary); color: #fff; font-size: 1rem; padding: 12px 24px; }
-    .msg { margin-top: 14px; padding: 14px; border-radius: 10px; display: none; }
-    .ok { background: #dcfce7; color: #14532d; display: block; }
-    .err { background: #fee2e2; color: #7f1d1d; display: block; }
-    @media (max-width: 720px) { .grid2, .stats { grid-template-columns: 1fr; } }
+    .msg { margin-top: 14px; padding: 14px; border-radius: 10px; display: none; font-size: 0.94rem; }
+    .msg.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; display: block; }
+    .msg.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; display: block; }
+    .msg a { color: #166534; font-weight: 600; }
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
+  <header class="hero">
     <h1>แบบเสนอสภาพปัญหาและความต้องการด้านการศึกษา (มรภ.เทพสตรี) ประจำปีงบประมาณ พ.ศ. ๒๕๗๑</h1>
     <p>สำหรับโรงเรียนเอกชนในสังกัดสำนักงานศึกษาธิการจังหวัดสระบุรี (เชื่อมโยงแผนพัฒนาจังหวัดสระบุรี ฉบับทบทวน พ.ศ. ๒๕๗๐)</p>
-    <p>แบบฟอร์มต้นทางอ้างอิง: <a href="https://forms.gle/KcdobP5BXzUPsU1m9" target="_blank" rel="noopener">https://forms.gle/KcdobP5BXzUPsU1m9</a></p>
-  </div>
+  </header>
 
-  <div class="stats">
-    <div class="stat"><div>จำนวนที่ส่งแล้ว</div><div class="num" id="stTotal">-</div></div>
-    <div class="stat"><div>โรงเรียนขนาดเล็ก (&le;120 คน)</div><div class="num" id="stSmall">-</div></div>
-    <div class="stat"><div>พร้อมเป็นโรงเรียนต้นแบบ</div><div class="num" id="stModel">-</div></div>
-  </div>
-
-  <form id="surveyForm" onsubmit="handleSubmit(event)">
-    <div class="card">
-      <h2>ส่วนที่ 1: ข้อมูลผู้ให้ข้อมูล</h2>
-      <div class="grid2">
-        <div><label>จังหวัด *</label><input id="province" type="text" value="สระบุรี" required /></div>
-        <div><label>ชื่อโรงเรียน / หน่วยงาน *</label><input id="schoolName" type="text" required /></div>
-        <div><label>ชื่อ-สกุล ผู้ให้ข้อมูล *</label><input id="respondentName" type="text" required /></div>
-        <div><label>ตำแหน่ง *</label><input id="position" type="text" required /></div>
-        <div><label>หมายเลขโทรศัพท์ *</label><input id="phone" type="text" required /></div>
-        <div><label>อีเมล / LINE ID</label><input id="contactEmailLine" type="text" /></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>ส่วนที่ 2: ประเด็นปัญหาและความต้องการด้านการศึกษา (ข้อ 3.4 ก.)</h2>
-      <div class="checks">
-        <label>1) แผนงานย่อยที่เกี่ยวข้อง *</label>
-        <label><input type="checkbox" name="subPrograms" value="พัฒนาโรงเรียน ครู และความฉลาดรู้ของนักเรียน (การอ่าน คณิตศาสตร์ วิทยาศาสตร์)"> พัฒนาโรงเรียน ครู และความฉลาดรู้ของนักเรียน (การอ่าน คณิตศาสตร์ วิทยาศาสตร์)</label>
-        <label><input type="checkbox" name="subPrograms" value="พัฒนาเยาวชนและกระบวนการวิศวกรสังคม (นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน)"> พัฒนาเยาวชนและกระบวนการวิศวกรสังคม (นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน)</label>
-      </div>
-      <label>2) ชื่อประเด็นปัญหา *</label><input id="issueTitle" type="text" required />
-      <label>3) สภาพปัญหาและตัวเลขที่มี *</label><textarea id="problemDetail" required placeholder="อ้างอิงผล RT, NT, O-NET หรือปัญหาครูไม่ครบชั้น พร้อมแหล่งข้อมูล"></textarea>
-      <div class="checks" id="provincialIssuesContainer">
-        <label>4) สอดคล้องกับประเด็นการพัฒนาของแผนพัฒนาจังหวัดสระบุรี (ฉบับทบทวน พ.ศ. 2570) *</label>
-      </div>
-      <div class="checks">
-        <label>5) สิ่งที่ต้องการให้มหาวิทยาลัยช่วย *</label>
-        <label><input type="checkbox" name="universityNeeds" value="พัฒนาการอ่าน คณิตศาสตร์ วิทยาศาสตร์ของนักเรียน"> พัฒนาการอ่าน คณิตศาสตร์ วิทยาศาสตร์ของนักเรียน</label>
-        <label><input type="checkbox" name="universityNeeds" value="พัฒนาครูด้านการจัดการเรียนรู้เชิงสมรรถนะ"> พัฒนาครูด้านการจัดการเรียนรู้เชิงสมรรถนะ</label>
-        <label><input type="checkbox" name="universityNeeds" value="สนับสนุนโรงเรียนขนาดเล็ก"> สนับสนุนโรงเรียนขนาดเล็ก</label>
-        <label><input type="checkbox" name="universityNeeds" value="ทักษะอาชีพและทักษะชีวิตของเยาวชน"> ทักษะอาชีพและทักษะชีวิตของเยาวชน</label>
-        <label><input type="checkbox" name="universityNeeds" value="ให้นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน"> ให้นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน</label>
-      </div>
-      <div class="checks">
-        <label>6) ผลที่คาดหวังเมื่อสิ้นปีงบประมาณ *</label>
-        <label><input type="checkbox" name="expectedOutcomes" value="คะแนนความฉลาดรู้ของนักเรียนเพิ่มขึ้น"> คะแนนความฉลาดรู้ของนักเรียนเพิ่มขึ้น</label>
-        <label><input type="checkbox" name="expectedOutcomes" value="ครูนำนวัตกรรมการสอนไปใช้จริง"> ครูนำนวัตกรรมการสอนไปใช้จริง</label>
-        <label><input type="checkbox" name="expectedOutcomes" value="เกิดโรงเรียนต้นแบบ"> เกิดโรงเรียนต้นแบบ</label>
-        <label><input type="checkbox" name="expectedOutcomes" value="ชุมชนได้รับการแก้ปัญหาร่วมกับนักศึกษา"> ชุมชนได้รับการแก้ปัญหาร่วมกับนักศึกษา</label>
-      </div>
-      <div class="grid2">
-        <div><label>7) กลุ่มเป้าหมายและจำนวนโดยประมาณ *</label><input id="targetGroup" type="text" required /></div>
-        <div><label>9) ผู้ประสานงานในพื้นที่ (ชื่อ ตำแหน่ง โทรศัพท์) *</label><input id="coordinator" type="text" required /></div>
-      </div>
-      <label>8) หน่วยงาน/ภาคีที่พร้อมร่วมดำเนินการ และสิ่งที่สนับสนุนได้</label><textarea id="partners"></textarea>
-    </div>
-
-    <div class="card">
-      <h2>ส่วนที่ 3: ข้อมูลโรงเรียนเป้าหมายและผลการประเมินตามระบบ สทศ. (ข้อ 3.4 ข. - ค.)</h2>
-      <div class="grid2">
-        <div><label>สังกัด *</label><input id="affiliation" type="text" value="สำนักงานคณะกรรมการส่งเสริมการศึกษาเอกชน" required /></div>
-        <div><label>ตำบล / อำเภอ *</label><input id="areaLocation" type="text" required /></div>
-        <div><label>ระดับชั้นที่เปิดสอน *</label><input id="gradeLevels" type="text" required /></div>
-        <div><label>ความพร้อมพัฒนาเป็นโรงเรียนต้นแบบ *</label>
-          <select id="modelSchoolReady">
-            <option value="พร้อมพัฒนาเป็นโรงเรียนต้นแบบ">พร้อมพัฒนาเป็นโรงเรียนต้นแบบ</option>
-            <option value="ยังไม่พร้อม">ยังไม่พร้อม</option>
-          </select>
+  <main>
+    <form id="surveyForm" novalidate onsubmit="handleSubmit(event)">
+      <div class="card">
+        <h2>ส่วนที่ 1: ข้อมูลผู้ให้ข้อมูล</h2>
+        <div class="grid2">
+          <div><label for="province">จังหวัด *</label><input id="province" type="text" value="สระบุรี" required /></div>
+          <div><label for="schoolName">ชื่อโรงเรียน / หน่วยงาน *</label><input id="schoolName" type="text" required /></div>
+          <div><label for="respondentName">ชื่อ-สกุล ผู้ให้ข้อมูล *</label><input id="respondentName" type="text" required /></div>
+          <div><label for="position">ตำแหน่ง *</label><input id="position" type="text" required /></div>
+          <div><label for="phone">หมายเลขโทรศัพท์ *</label><input id="phone" type="tel" required /></div>
+          <div><label for="contactEmailLine">อีเมล / LINE ID</label><input id="contactEmailLine" type="text" /></div>
         </div>
-        <div><label>จำนวนนักเรียนทั้งหมด (คน) *</label><input id="studentCount" type="number" min="0" required /></div>
-        <div><label>จำนวนครูทั้งหมด (คน) *</label><input id="teacherCount" type="number" min="0" required /></div>
       </div>
 
-      <label>ค.1 ผลการประเมิน RT (ป.1) - กรอกเท่าที่มี</label>
-      <div class="table-wrap">
-        <table id="rtTable">
-          <thead>
-            <tr>
-              <th>ปีการศึกษา</th><th>อ่านออกเสียง</th><th>อ่านรู้เรื่อง</th><th>รวม 2 ด้าน</th><th>S.D.</th>
-              <th>ดีมาก%</th><th>ดี%</th><th>พอใช้%</th><th>ปรับปรุง%</th><th class="col-action">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <button type="button" class="btn btn-add" onclick="addRTRow()">+ เพิ่มแถว RT</button>
-
-      <label>ค.2 ผลการประเมิน NT (ป.3) - กรอกเท่าที่มี</label>
-      <div class="table-wrap">
-        <table id="ntTable">
-          <thead>
-            <tr>
-              <th>ปีการศึกษา</th><th>คณิตศาสตร์</th><th>ภาษาไทย</th><th>รวม 2 ด้าน</th><th>S.D.</th>
-              <th>ดีมาก%</th><th>ดี%</th><th>พอใช้%</th><th>ปรับปรุง%</th><th class="col-action">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <button type="button" class="btn btn-add" onclick="addNTRow()">+ เพิ่มแถว NT</button>
-
-      <label>ค.3 ผลการประเมิน O-NET - กรอกเท่าที่มี</label>
-      <div class="table-wrap">
-        <table id="onetTable">
-          <thead>
-            <tr>
-              <th>ระดับชั้น</th><th>ปีการศึกษา</th><th>ภาษาไทย</th><th>คณิตศาสตร์</th><th>วิทยาศาสตร์</th>
-              <th>ภาษาอังกฤษ</th><th>หมายเหตุ</th><th class="col-action">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <button type="button" class="btn btn-add" onclick="addONETRow()">+ เพิ่มแถว O-NET</button>
-
-      <label>ค.4 การประเมินอื่น ๆ (ถ้ามี)</label><input id="otherAssessment" type="text" />
-    </div>
-
-    <div class="card">
-      <h2>ส่วนที่ 4: ความพร้อมในการร่วมติดตามผล</h2>
-      <div class="grid2">
-        <div><label>4.1 ให้มหาวิทยาลัยเก็บข้อมูลก่อนและหลังโครงการ *</label>
-          <select id="followupReady">
-            <option value="ยินดีทุกพื้นที่">ยินดีทุกพื้นที่</option>
-            <option value="ยินดีบางพื้นที่">ยินดีบางพื้นที่</option>
-            <option value="ไม่สะดวก">ไม่สะดวก</option>
-          </select>
+      <div class="card">
+        <h2>ส่วนที่ 2: ประเด็นปัญหาและความต้องการด้านการศึกษา (ข้อ 3.4 ก.)</h2>
+        <div class="checks" id="group-subPrograms" data-required-group="1) แผนงานย่อยที่เกี่ยวข้อง">
+          <span class="group-label">1) แผนงานย่อยที่เกี่ยวข้อง *</span>
+          <label><input type="checkbox" name="subPrograms" value="พัฒนาโรงเรียน ครู และความฉลาดรู้ของนักเรียน (การอ่าน คณิตศาสตร์ วิทยาศาสตร์)"> พัฒนาโรงเรียน ครู และความฉลาดรู้ของนักเรียน (การอ่าน คณิตศาสตร์ วิทยาศาสตร์)</label>
+          <label><input type="checkbox" name="subPrograms" value="พัฒนาเยาวชนและกระบวนการวิศวกรสังคม (นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน)"> พัฒนาเยาวชนและกระบวนการวิศวกรสังคม (นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน)</label>
         </div>
-        <div><label>4.1 (เพิ่มเติม) ระบุพื้นที่ที่ยินดี</label><input id="followupAreas" type="text" /></div>
+        <label for="issueTitle">2) ชื่อประเด็นปัญหา *</label><input id="issueTitle" type="text" required />
+        <label for="problemDetail">3) สภาพปัญหาและตัวเลขที่มี *</label><textarea id="problemDetail" required placeholder="อ้างอิงผล RT, NT, O-NET หรือปัญหาครูไม่ครบชั้น พร้อมแหล่งข้อมูล"></textarea>
+        <div class="checks" id="provincialIssuesContainer" data-required-group="4) ประเด็นการพัฒนาของแผนพัฒนาจังหวัดสระบุรี">
+          <span class="group-label">4) สอดคล้องกับประเด็นการพัฒนาของแผนพัฒนาจังหวัดสระบุรี (ฉบับทบทวน พ.ศ. 2570) *</span>
+        </div>
+        <div class="checks" id="group-universityNeeds" data-required-group="5) สิ่งที่ต้องการให้มหาวิทยาลัยช่วย">
+          <span class="group-label">5) สิ่งที่ต้องการให้มหาวิทยาลัยช่วย *</span>
+          <label><input type="checkbox" name="universityNeeds" value="พัฒนาการอ่าน คณิตศาสตร์ วิทยาศาสตร์ของนักเรียน"> พัฒนาการอ่าน คณิตศาสตร์ วิทยาศาสตร์ของนักเรียน</label>
+          <label><input type="checkbox" name="universityNeeds" value="พัฒนาครูด้านการจัดการเรียนรู้เชิงสมรรถนะ"> พัฒนาครูด้านการจัดการเรียนรู้เชิงสมรรถนะ</label>
+          <label><input type="checkbox" name="universityNeeds" value="สนับสนุนโรงเรียนขนาดเล็ก"> สนับสนุนโรงเรียนขนาดเล็ก</label>
+          <label><input type="checkbox" name="universityNeeds" value="ทักษะอาชีพและทักษะชีวิตของเยาวชน"> ทักษะอาชีพและทักษะชีวิตของเยาวชน</label>
+          <label><input type="checkbox" name="universityNeeds" value="ให้นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน"> ให้นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน</label>
+        </div>
+        <div class="checks" id="group-expectedOutcomes" data-required-group="6) ผลที่คาดหวังเมื่อสิ้นปีงบประมาณ">
+          <span class="group-label">6) ผลที่คาดหวังเมื่อสิ้นปีงบประมาณ *</span>
+          <label><input type="checkbox" name="expectedOutcomes" value="คะแนนความฉลาดรู้ของนักเรียนเพิ่มขึ้น"> คะแนนความฉลาดรู้ของนักเรียนเพิ่มขึ้น</label>
+          <label><input type="checkbox" name="expectedOutcomes" value="ครูนำนวัตกรรมการสอนไปใช้จริง"> ครูนำนวัตกรรมการสอนไปใช้จริง</label>
+          <label><input type="checkbox" name="expectedOutcomes" value="เกิดโรงเรียนต้นแบบ"> เกิดโรงเรียนต้นแบบ</label>
+          <label><input type="checkbox" name="expectedOutcomes" value="ชุมชนได้รับการแก้ปัญหาร่วมกับนักศึกษา"> ชุมชนได้รับการแก้ปัญหาร่วมกับนักศึกษา</label>
+        </div>
+        <div class="grid2">
+          <div><label for="targetGroup">7) กลุ่มเป้าหมายและจำนวนโดยประมาณ *</label><input id="targetGroup" type="text" required /></div>
+          <div><label for="coordinator">9) ผู้ประสานงานในพื้นที่ (ชื่อ ตำแหน่ง โทรศัพท์) *</label><input id="coordinator" type="text" required /></div>
+        </div>
+        <label for="partners">8) หน่วยงาน/ภาคีที่พร้อมร่วมดำเนินการ และสิ่งที่สนับสนุนได้</label><textarea id="partners"></textarea>
       </div>
-      <label>4.2 ฐานข้อมูลของหน่วยงานที่ให้มหาวิทยาลัยใช้ประกอบได้</label><input id="availableDatabases" type="text" />
-      <div class="checks">
-        <label>4.3 สิ่งที่หน่วยงานสนับสนุนได้</label>
-        <label><input type="checkbox" name="supportResources" value="งบประมาณ"> งบประมาณ</label>
-        <label><input type="checkbox" name="supportResources" value="บุคลากร"> บุคลากร</label>
-        <label><input type="checkbox" name="supportResources" value="สถานที่"> สถานที่</label>
-        <label><input type="checkbox" name="supportResources" value="ยานพาหนะ"> ยานพาหนะ</label>
-      </div>
-      <label>4.4 ช่วงเวลาที่ไม่สะดวกให้ลงพื้นที่</label><input id="unavailablePeriod" type="text" />
-    </div>
 
-    <div class="card">
-      <h2>ส่วนที่ 5: ข้อมูลเฉพาะด้าน - ปัญหาในชุมชนสำหรับวิศวกรสังคม (ข้อ 3.4 ง.)</h2>
-      <div class="checks" id="socialEngIssuesContainer"></div>
-      <label>ปัญหาในชุมชนที่ต้องการให้ร่วมแก้ไข</label><textarea id="socialEngProblem"></textarea>
-      <div class="grid2">
-        <div><label>หมู่บ้าน / ชุมชน / ตำบล / อำเภอ</label><input id="socialEngArea" type="text" /></div>
-        <div><label>ช่วงเวลาที่สะดวกให้ลงพื้นที่</label><input id="socialEngTime" type="text" /></div>
-      </div>
-    </div>
+      <div class="card">
+        <h2>ส่วนที่ 3: ข้อมูลโรงเรียนเป้าหมายและผลการประเมินตามระบบ สทศ. (ข้อ 3.4 ข. - ค.)</h2>
+        <div class="grid2">
+          <div><label for="affiliation">สังกัด *</label><input id="affiliation" type="text" value="สำนักงานคณะกรรมการส่งเสริมการศึกษาเอกชน" required /></div>
+          <div><label for="areaLocation">ตำบล / อำเภอ *</label><input id="areaLocation" type="text" required /></div>
+          <div><label for="gradeLevels">ระดับชั้นที่เปิดสอน *</label><input id="gradeLevels" type="text" required /></div>
+          <div><label for="modelSchoolReady">ความพร้อมพัฒนาเป็นโรงเรียนต้นแบบ *</label>
+            <select id="modelSchoolReady" required>
+              <option value="">-- กรุณาเลือก --</option>
+              <option value="พร้อมพัฒนาเป็นโรงเรียนต้นแบบ">พร้อมพัฒนาเป็นโรงเรียนต้นแบบ</option>
+              <option value="ยังไม่พร้อม">ยังไม่พร้อม</option>
+            </select>
+          </div>
+          <div><label for="studentCount">จำนวนนักเรียนทั้งหมด (คน) *</label><input id="studentCount" type="number" min="0" required /></div>
+          <div><label for="teacherCount">จำนวนครูทั้งหมด (คน) *</label><input id="teacherCount" type="number" min="0" required /></div>
+        </div>
 
-    <button type="submit" class="btn btn-submit" id="btnSubmit">บันทึกข้อมูลเข้า Google Sheets</button>
-    <div id="msg" class="msg"></div>
-  </form>
+        <span class="group-label">ค.1 ผลการประเมิน RT (ป.1) - กรอกเท่าที่มี</span>
+        <div class="table-wrap">
+          <table id="rtTable">
+            <thead>
+              <tr>
+                <th>ปีการศึกษา</th><th>อ่านออกเสียง</th><th>อ่านรู้เรื่อง</th><th>รวม 2 ด้าน</th><th>S.D.</th>
+                <th>ดีมาก%</th><th>ดี%</th><th>พอใช้%</th><th>ปรับปรุง%</th><th class="col-action">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addScoreRow('rtTable')">+ เพิ่มแถว RT</button>
+
+        <span class="group-label">ค.2 ผลการประเมิน NT (ป.3) - กรอกเท่าที่มี</span>
+        <div class="table-wrap">
+          <table id="ntTable">
+            <thead>
+              <tr>
+                <th>ปีการศึกษา</th><th>คณิตศาสตร์</th><th>ภาษาไทย</th><th>รวม 2 ด้าน</th><th>S.D.</th>
+                <th>ดีมาก%</th><th>ดี%</th><th>พอใช้%</th><th>ปรับปรุง%</th><th class="col-action">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addScoreRow('ntTable')">+ เพิ่มแถว NT</button>
+
+        <span class="group-label">ค.3 ผลการประเมิน O-NET - กรอกเท่าที่มี</span>
+        <div class="table-wrap">
+          <table id="onetTable">
+            <thead>
+              <tr>
+                <th>ระดับชั้น</th><th>ปีการศึกษา</th><th>ภาษาไทย</th><th>คณิตศาสตร์</th><th>วิทยาศาสตร์</th>
+                <th>ภาษาอังกฤษ</th><th>หมายเหตุ</th><th class="col-action">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addScoreRow('onetTable')">+ เพิ่มแถว O-NET</button>
+
+        <label for="otherAssessment">ค.4 การประเมินอื่น ๆ (ถ้ามี)</label><input id="otherAssessment" type="text" />
+      </div>
+
+      <div class="card">
+        <h2>ส่วนที่ 4: ความพร้อมในการร่วมติดตามผล</h2>
+        <div class="grid2">
+          <div><label for="followupReady">4.1 ให้มหาวิทยาลัยเก็บข้อมูลก่อนและหลังโครงการ *</label>
+            <select id="followupReady" required>
+              <option value="">-- กรุณาเลือก --</option>
+              <option value="ยินดีทุกพื้นที่">ยินดีทุกพื้นที่</option>
+              <option value="ยินดีบางพื้นที่">ยินดีบางพื้นที่</option>
+              <option value="ไม่สะดวก">ไม่สะดวก</option>
+            </select>
+          </div>
+          <div><label for="followupAreas">4.1 (เพิ่มเติม) ระบุพื้นที่ที่ยินดี</label><input id="followupAreas" type="text" /></div>
+        </div>
+        <label for="availableDatabases">4.2 ฐานข้อมูลของหน่วยงานที่ให้มหาวิทยาลัยใช้ประกอบได้</label><input id="availableDatabases" type="text" />
+        <div class="checks">
+          <span class="group-label">4.3 สิ่งที่หน่วยงานสนับสนุนได้</span>
+          <label><input type="checkbox" name="supportResources" value="งบประมาณ"> งบประมาณ</label>
+          <label><input type="checkbox" name="supportResources" value="บุคลากร"> บุคลากร</label>
+          <label><input type="checkbox" name="supportResources" value="สถานที่"> สถานที่</label>
+          <label><input type="checkbox" name="supportResources" value="ยานพาหนะ"> ยานพาหนะ</label>
+        </div>
+        <label for="unavailablePeriod">4.4 ช่วงเวลาที่ไม่สะดวกให้ลงพื้นที่</label><input id="unavailablePeriod" type="text" />
+      </div>
+
+      <div class="card">
+        <h2>ส่วนที่ 5: ข้อมูลเฉพาะด้าน - ปัญหาในชุมชนสำหรับวิศวกรสังคม (ข้อ 3.4 ง.)</h2>
+        <div class="checks" id="socialEngIssuesContainer"></div>
+        <label for="socialEngProblem">ปัญหาในชุมชนที่ต้องการให้ร่วมแก้ไข</label><textarea id="socialEngProblem"></textarea>
+        <div class="grid2">
+          <div><label for="socialEngArea">หมู่บ้าน / ชุมชน / ตำบล / อำเภอ</label><input id="socialEngArea" type="text" /></div>
+          <div><label for="socialEngTime">ช่วงเวลาที่สะดวกให้ลงพื้นที่</label><input id="socialEngTime" type="text" /></div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-submit" id="btnSubmit">บันทึกข้อมูลเข้า Google Sheets</button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </main>
 </div>
 
 <script>
@@ -315,6 +323,54 @@
     'ประเด็นที่ 5: การจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อมให้มีความสมดุลและยั่งยืนโดยการมีส่วนร่วม เพื่อพัฒนาไปสู่สังคมคาร์บอนต่ำ'
   ];
 
+  var TABLE_SCHEMAS = {
+    rtTable: {
+      label: 'RT',
+      cols: [
+        { key: 'year', type: 'text', placeholder: '2568', title: 'ปีการศึกษา' },
+        { key: 'aloud', type: 'number', title: 'อ่านออกเสียง' },
+        { key: 'comp', type: 'number', title: 'อ่านรู้เรื่อง' },
+        { key: 'total', type: 'number', title: 'รวม 2 ด้าน' },
+        { key: 'sd', type: 'number', title: 'S.D.' },
+        { key: 'pExc', type: 'number', title: 'ดีมาก%' },
+        { key: 'pGood', type: 'number', title: 'ดี%' },
+        { key: 'pFair', type: 'number', title: 'พอใช้%' },
+        { key: 'pImp', type: 'number', title: 'ปรับปรุง%' }
+      ]
+    },
+    ntTable: {
+      label: 'NT',
+      cols: [
+        { key: 'year', type: 'text', placeholder: '2568', title: 'ปีการศึกษา' },
+        { key: 'math', type: 'number', title: 'คณิตศาสตร์' },
+        { key: 'thai', type: 'number', title: 'ภาษาไทย' },
+        { key: 'total', type: 'number', title: 'รวม 2 ด้าน' },
+        { key: 'sd', type: 'number', title: 'S.D.' },
+        { key: 'pExc', type: 'number', title: 'ดีมาก%' },
+        { key: 'pGood', type: 'number', title: 'ดี%' },
+        { key: 'pFair', type: 'number', title: 'พอใช้%' },
+        { key: 'pImp', type: 'number', title: 'ปรับปรุง%' }
+      ]
+    },
+    onetTable: {
+      label: 'O-NET',
+      cols: [
+        { key: 'grade', type: 'text', placeholder: 'ป.6', title: 'ระดับชั้น' },
+        { key: 'year', type: 'text', placeholder: '2568', title: 'ปีการศึกษา' },
+        { key: 'thai', type: 'number', title: 'ภาษาไทย' },
+        { key: 'math', type: 'number', title: 'คณิตศาสตร์' },
+        { key: 'sci', type: 'number', title: 'วิทยาศาสตร์' },
+        { key: 'eng', type: 'number', title: 'ภาษาอังกฤษ' },
+        { key: 'notes', type: 'text', title: 'หมายเหตุ' }
+      ]
+    }
+  };
+
+  function elVal(id) {
+    var node = document.getElementById(id);
+    return node ? node.value.trim() : '';
+  }
+
   function renderSaraburiIssues(containerId, inputName) {
     var container = document.getElementById(containerId);
     if (!container) return;
@@ -343,7 +399,10 @@
     if (tbody.querySelectorAll('tr.data-row').length === 0) {
       var tr = document.createElement('tr');
       tr.className = 'empty-row';
-      tr.innerHTML = '<td colspan="' + colCount + '">ยังไม่มีข้อมูล (กดปุ่ม "+ เพิ่มแถว" ด้านล่างหากต้องการกรอก)</td>';
+      var td = document.createElement('td');
+      td.colSpan = colCount;
+      td.textContent = 'ยังไม่มีข้อมูล (กดปุ่ม "+ เพิ่มแถว" ด้านล่างหากต้องการกรอก)';
+      tr.appendChild(td);
       tbody.appendChild(tr);
     }
   }
@@ -358,133 +417,226 @@
     syncEmptyRow(tbody, colCount);
   }
 
-  function deleteBtnHtml() {
-    return '<td class="col-action"><button type="button" class="btn-del" onclick="removeTableRow(this)" title="ลบแถวนี้">ลบ</button></td>';
-  }
-
-  function addRTRow() {
-    var tb = document.querySelector('#rtTable tbody');
+  function addScoreRow(tableId) {
+    var schema = TABLE_SCHEMAS[tableId];
+    var tb = document.querySelector('#' + tableId + ' tbody');
+    if (!schema || !tb) return;
     clearEmptyRow(tb);
+
+    var rowNum = tb.querySelectorAll('tr.data-row').length + 1;
     var tr = document.createElement('tr');
     tr.className = 'data-row';
-    tr.innerHTML = '<td><input type="text" placeholder="2568"></td>' +
-      Array(8).fill('<td><input type="number" step="0.01"></td>').join('') +
-      deleteBtnHtml();
+
+    schema.cols.forEach(function(col) {
+      var td = document.createElement('td');
+      var input = document.createElement('input');
+      input.type = col.type;
+      if (col.type === 'number') {
+        input.step = '0.01';
+        input.inputMode = 'decimal';
+      }
+      if (col.placeholder) input.placeholder = col.placeholder;
+      input.setAttribute('aria-label', schema.label + ' ' + col.title + ' แถวที่ ' + rowNum);
+      td.appendChild(input);
+      tr.appendChild(td);
+    });
+
+    var actionTd = document.createElement('td');
+    actionTd.className = 'col-action';
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn-del';
+    delBtn.textContent = 'ลบ';
+    delBtn.title = 'ลบแถวนี้';
+    delBtn.setAttribute('aria-label', 'ลบแถว ' + schema.label + ' แถวที่ ' + rowNum);
+    delBtn.onclick = function() { removeTableRow(delBtn); };
+    actionTd.appendChild(delBtn);
+    tr.appendChild(actionTd);
+
     tb.appendChild(tr);
   }
 
-  function addNTRow() {
-    var tb = document.querySelector('#ntTable tbody');
-    clearEmptyRow(tb);
-    var tr = document.createElement('tr');
-    tr.className = 'data-row';
-    tr.innerHTML = '<td><input type="text" placeholder="2568"></td>' +
-      Array(8).fill('<td><input type="number" step="0.01"></td>').join('') +
-      deleteBtnHtml();
-    tb.appendChild(tr);
-  }
+  function addRTRow() { addScoreRow('rtTable'); }
+  function addNTRow() { addScoreRow('ntTable'); }
+  function addONETRow() { addScoreRow('onetTable'); }
 
-  function addONETRow() {
-    var tb = document.querySelector('#onetTable tbody');
-    clearEmptyRow(tb);
-    var tr = document.createElement('tr');
-    tr.className = 'data-row';
-    tr.innerHTML = '<td><input type="text" placeholder="ป.6"></td><td><input type="text" placeholder="2568"></td>' +
-      Array(4).fill('<td><input type="number" step="0.01"></td>').join('') +
-      '<td><input type="text"></td>' +
-      deleteBtnHtml();
-    tb.appendChild(tr);
+  function readScoreRows(tableId) {
+    var schema = TABLE_SCHEMAS[tableId];
+    if (!schema) return [];
+    return Array.from(document.querySelectorAll('#' + tableId + ' tbody tr.data-row')).map(function(tr) {
+      var inputs = tr.querySelectorAll('input');
+      var row = {};
+      schema.cols.forEach(function(col, idx) {
+        row[col.key] = inputs[idx] ? inputs[idx].value.trim() : '';
+      });
+      return row;
+    });
   }
 
   function resetScoreTables() {
-    document.querySelector('#rtTable tbody').innerHTML = '';
-    document.querySelector('#ntTable tbody').innerHTML = '';
-    document.querySelector('#onetTable tbody').innerHTML = '';
-    addRTRow();
-    addNTRow();
-    addONETRow();
-  }
-
-  function readRT() {
-    return Array.from(document.querySelectorAll('#rtTable tbody tr.data-row')).map(function(tr) {
-      var i = tr.querySelectorAll('input');
-      return { year: i[0].value, aloud: i[1].value, comp: i[2].value, total: i[3].value, sd: i[4].value, pExc: i[5].value, pGood: i[6].value, pFair: i[7].value, pImp: i[8].value };
+    ['rtTable', 'ntTable', 'onetTable'].forEach(function(tableId) {
+      var tb = document.querySelector('#' + tableId + ' tbody');
+      if (tb) tb.innerHTML = '';
+      addScoreRow(tableId);
     });
   }
 
-  function readNT() {
-    return Array.from(document.querySelectorAll('#ntTable tbody tr.data-row')).map(function(tr) {
-      var i = tr.querySelectorAll('input');
-      return { year: i[0].value, math: i[1].value, thai: i[2].value, total: i[3].value, sd: i[4].value, pExc: i[5].value, pGood: i[6].value, pFair: i[7].value, pImp: i[8].value };
-    });
+  function showMessage(kind, text, linkUrl, linkLabel) {
+    var msg = document.getElementById('msg');
+    msg.textContent = '';
+    msg.className = 'msg ' + kind;
+    msg.appendChild(document.createTextNode(text));
+    if (linkUrl && linkUrl.indexOf('https://') === 0) {
+      msg.appendChild(document.createTextNode(' — '));
+      var a = document.createElement('a');
+      a.href = linkUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = linkLabel || linkUrl;
+      msg.appendChild(a);
+    }
+    msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function readONET() {
-    return Array.from(document.querySelectorAll('#onetTable tbody tr.data-row')).map(function(tr) {
-      var i = tr.querySelectorAll('input');
-      return { grade: i[0].value, year: i[1].value, thai: i[2].value, math: i[3].value, sci: i[4].value, eng: i[5].value, notes: i[6].value };
+  function clearValidationMarkers() {
+    document.querySelectorAll('.field-invalid').forEach(function(el) { el.classList.remove('field-invalid'); });
+    document.querySelectorAll('.group-invalid').forEach(function(el) { el.classList.remove('group-invalid'); });
+  }
+
+  function validateSurveyForm() {
+    clearValidationMarkers();
+    var form = document.getElementById('surveyForm');
+    var missingLabels = [];
+    var firstInvalidEl = null;
+
+    var requiredControls = form.querySelectorAll('input[required], textarea[required], select[required]');
+    requiredControls.forEach(function(ctrl) {
+      var empty = ctrl.value.trim() === '';
+      var invalidNumber = ctrl.type === 'number' && !empty && Number(ctrl.value) < 0;
+      if (empty || invalidNumber) {
+        ctrl.classList.add('field-invalid');
+        if (!firstInvalidEl) firstInvalidEl = ctrl;
+        var lbl = form.querySelector('label[for="' + ctrl.id + '"]');
+        missingLabels.push(lbl ? lbl.textContent.replace('*', '').trim() : ctrl.id);
+      }
     });
+
+    var requiredGroups = [
+      { name: 'subPrograms', containerId: 'group-subPrograms' },
+      { name: 'provincialIssues', containerId: 'provincialIssuesContainer' },
+      { name: 'universityNeeds', containerId: 'group-universityNeeds' },
+      { name: 'expectedOutcomes', containerId: 'group-expectedOutcomes' }
+    ];
+
+    requiredGroups.forEach(function(grp) {
+      if (checkedValues(grp.name).length === 0) {
+        var box = document.getElementById(grp.containerId);
+        if (box) {
+          box.classList.add('group-invalid');
+          if (!firstInvalidEl) firstInvalidEl = box.querySelector('input[type="checkbox"]') || box;
+          missingLabels.push(box.getAttribute('data-required-group') || grp.name);
+        }
+      }
+    });
+
+    if (missingLabels.length > 0) {
+      showMessage('err', 'กรุณากรอกหรือเลือกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน: ' + missingLabels.join(', '));
+      if (firstInvalidEl && typeof firstInvalidEl.focus === 'function') {
+        firstInvalidEl.focus();
+      }
+      return false;
+    }
+    return true;
   }
 
   function handleSubmit(e) {
     e.preventDefault();
     var btn = document.getElementById('btnSubmit');
     var msg = document.getElementById('msg');
-    btn.disabled = true;
     msg.className = 'msg';
-    msg.style.display = 'none';
+    msg.textContent = '';
+
+    if (!validateSurveyForm()) {
+      return;
+    }
+
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'กำลังบันทึกข้อมูล...';
 
     var payload = {
-      province: province.value, schoolName: schoolName.value, respondentName: respondentName.value,
-      position: position.value, phone: phone.value, contactEmailLine: contactEmailLine.value,
-      subPrograms: checkedValues('subPrograms'), issueTitle: issueTitle.value, problemDetail: problemDetail.value,
-      provincialIssues: checkedValues('provincialIssues'), universityNeeds: checkedValues('universityNeeds'),
-      expectedOutcomes: checkedValues('expectedOutcomes'), targetGroup: targetGroup.value,
-      partners: partners.value, coordinator: coordinator.value, affiliation: affiliation.value,
-      areaLocation: areaLocation.value, gradeLevels: gradeLevels.value, studentCount: studentCount.value,
-      teacherCount: teacherCount.value, modelSchoolReady: modelSchoolReady.value, otherAssessment: otherAssessment.value,
-      followupReady: followupReady.value, followupAreas: followupAreas.value, availableDatabases: availableDatabases.value,
-      supportResources: checkedValues('supportResources'), unavailablePeriod: unavailablePeriod.value,
-      socialEngIssues: checkedValues('socialEngIssues'), socialEngProblem: socialEngProblem.value,
-      socialEngArea: socialEngArea.value, socialEngTime: socialEngTime.value,
-      rtRows: readRT(), ntRows: readNT(), onetRows: readONET()
+      province: elVal('province'),
+      schoolName: elVal('schoolName'),
+      respondentName: elVal('respondentName'),
+      position: elVal('position'),
+      phone: elVal('phone'),
+      contactEmailLine: elVal('contactEmailLine'),
+      subPrograms: checkedValues('subPrograms'),
+      issueTitle: elVal('issueTitle'),
+      problemDetail: elVal('problemDetail'),
+      provincialIssues: checkedValues('provincialIssues'),
+      universityNeeds: checkedValues('universityNeeds'),
+      expectedOutcomes: checkedValues('expectedOutcomes'),
+      targetGroup: elVal('targetGroup'),
+      partners: elVal('partners'),
+      coordinator: elVal('coordinator'),
+      affiliation: elVal('affiliation'),
+      areaLocation: elVal('areaLocation'),
+      gradeLevels: elVal('gradeLevels'),
+      studentCount: elVal('studentCount'),
+      teacherCount: elVal('teacherCount'),
+      modelSchoolReady: elVal('modelSchoolReady'),
+      otherAssessment: elVal('otherAssessment'),
+      followupReady: elVal('followupReady'),
+      followupAreas: elVal('followupAreas'),
+      availableDatabases: elVal('availableDatabases'),
+      supportResources: checkedValues('supportResources'),
+      unavailablePeriod: elVal('unavailablePeriod'),
+      socialEngIssues: checkedValues('socialEngIssues'),
+      socialEngProblem: elVal('socialEngProblem'),
+      socialEngArea: elVal('socialEngArea'),
+      socialEngTime: elVal('socialEngTime'),
+      rtRows: readScoreRows('rtTable'),
+      ntRows: readScoreRows('ntTable'),
+      onetRows: readScoreRows('onetTable')
     };
 
     google.script.run
       .withSuccessHandler(function(res) {
         btn.disabled = false;
-        msg.className = 'msg ok';
-        msg.innerHTML = 'บันทึกสำเร็จ รหัสอ้างอิง: <b>' + res.submissionId + '</b> — <a href="' + res.sheetUrl + '" target="_blank" rel="noopener">เปิดฐานข้อมูล Google Sheets</a>';
+        btn.removeAttribute('aria-busy');
+        btn.textContent = 'บันทึกข้อมูลเข้า Google Sheets';
+        showMessage(
+          'ok',
+          'บันทึกสำเร็จ รหัสอ้างอิง: ' + (res && res.submissionId ? res.submissionId : '-'),
+          res && res.sheetUrl ? res.sheetUrl : '',
+          'เปิดฐานข้อมูล Google Sheets'
+        );
         document.getElementById('surveyForm').reset();
+        clearValidationMarkers();
         resetScoreTables();
-        loadSummary();
       })
       .withFailureHandler(function(err) {
         btn.disabled = false;
-        msg.className = 'msg err';
-        msg.textContent = 'เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : String(err));
+        btn.removeAttribute('aria-busy');
+        btn.textContent = 'บันทึกข้อมูลเข้า Google Sheets';
+        showMessage('err', 'เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : String(err)));
       })
       .submitSurvey(payload);
   }
 
-  function loadSummary() {
-    google.script.run
-      .withSuccessHandler(function(s) {
-        if (!s) return;
-        stTotal.textContent = s.totalSubmissions;
-        stSmall.textContent = s.smallSchools;
-        stModel.textContent = s.modelReady;
-      })
-      .withFailureHandler(function(err) {
-        console.warn('loadSummary failed:', err);
-      })
-      .getDashboardSummary();
-  }
+  document.getElementById('surveyForm').addEventListener('input', function(ev) {
+    if (ev.target && ev.target.classList) ev.target.classList.remove('field-invalid');
+  });
+  document.getElementById('surveyForm').addEventListener('change', function(ev) {
+    if (ev.target && ev.target.classList) ev.target.classList.remove('field-invalid');
+    var grp = ev.target && ev.target.closest ? ev.target.closest('.checks.group-invalid') : null;
+    if (grp) grp.classList.remove('group-invalid');
+  });
 
   renderSaraburiIssues('provincialIssuesContainer', 'provincialIssues');
   renderSaraburiIssues('socialEngIssuesContainer', 'socialEngIssues');
   resetScoreTables();
-  loadSummary();
 </script>
 </body>
 </html>
