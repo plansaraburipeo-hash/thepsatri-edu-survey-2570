@@ -10,6 +10,7 @@
   <meta http-equiv="Expires" content="0" />
   <title>แบบสำรวจข้อมูลด้านการศึกษา (มรภ.เทพสตรี) - ศธจ.สระบุรี</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.7.32/sweetalert2.all.min.js" integrity="sha384-VNUenFzuMm/yuCawx3aXQgp6+Z5QL6nRMkX1fNFfqPzI1fdaooshPNCHt/Llz/bJ" crossorigin="anonymous"></script>
   <style>
     :root { --primary: #1e3a8a; --accent: #0f766e; --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --danger: #b91c1c; }
     * { box-sizing: border-box; }
@@ -64,6 +65,8 @@
     .msg.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; display: block; }
     .msg.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; display: block; }
     .msg a { color: #166534; font-weight: 600; }
+    .swal2-popup { font-family: 'Prompt', 'Sarabun', sans-serif !important; border-radius: 14px !important; }
+    .swal-list { text-align: left; margin: 10px 0 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.6; max-height: 220px; overflow-y: auto; }
     @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
@@ -481,6 +484,15 @@
     });
   }
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function showMessage(kind, text, linkUrl, linkLabel) {
     var msg = document.getElementById('msg');
     msg.textContent = '';
@@ -496,6 +508,37 @@
       msg.appendChild(a);
     }
     msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function showValidationAlert(missingLabels, firstInvalidEl) {
+    var focusFirst = function() {
+      if (firstInvalidEl) {
+        if (typeof firstInvalidEl.scrollIntoView === 'function') {
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (typeof firstInvalidEl.focus === 'function') {
+          firstInvalidEl.focus();
+        }
+      }
+    };
+
+    if (typeof Swal !== 'undefined') {
+      var listHtml = '<p style="margin:0 0 6px; font-size:0.95rem;">กรุณากรอกหรือเลือกข้อมูลที่มีเครื่องหมาย <b>*</b> ให้ครบถ้วน:</p>' +
+        '<ul class="swal-list">' +
+        missingLabels.map(function(lbl) { return '<li>' + escapeHtml(lbl) + '</li>'; }).join('') +
+        '</ul>';
+      Swal.fire({
+        icon: 'warning',
+        title: 'ข้อมูลยังไม่ครบถ้วน',
+        html: listHtml,
+        confirmButtonText: 'กลับไปแก้ไข',
+        confirmButtonColor: '#1e3a8a',
+        returnFocus: false
+      }).then(focusFirst);
+    } else {
+      showMessage('err', 'กรุณากรอกหรือเลือกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน: ' + missingLabels.join(', '));
+      focusFirst();
+    }
   }
 
   function clearValidationMarkers() {
@@ -540,10 +583,7 @@
     });
 
     if (missingLabels.length > 0) {
-      showMessage('err', 'กรุณากรอกหรือเลือกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน: ' + missingLabels.join(', '));
-      if (firstInvalidEl && typeof firstInvalidEl.focus === 'function') {
-        firstInvalidEl.focus();
-      }
+      showValidationAlert(missingLabels, firstInvalidEl);
       return false;
     }
     return true;
@@ -563,6 +603,17 @@
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
     btn.textContent = 'กำลังบันทึกข้อมูล...';
+
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        title: 'กำลังบันทึกข้อมูล...',
+        text: 'ระบบกำลังส่งข้อมูลเข้าฐานข้อมูล Google Sheets กรุณารอสักครู่',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showConfirmButton: false,
+        didOpen: function() { Swal.showLoading(); }
+      });
+    }
 
     var payload = {
       province: elVal('province'),
@@ -606,12 +657,25 @@
         btn.disabled = false;
         btn.removeAttribute('aria-busy');
         btn.textContent = 'บันทึกข้อมูลเข้า Google Sheets';
-        showMessage(
-          'ok',
-          'บันทึกสำเร็จ รหัสอ้างอิง: ' + (res && res.submissionId ? res.submissionId : '-'),
-          res && res.sheetUrl ? res.sheetUrl : '',
-          'เปิดฐานข้อมูล Google Sheets'
-        );
+        var subId = res && res.submissionId ? res.submissionId : '-';
+        var sheetUrl = res && res.sheetUrl && res.sheetUrl.indexOf('https://') === 0 ? res.sheetUrl : '';
+
+        if (typeof Swal !== 'undefined') {
+          var html = '<p style="margin:0 0 8px;">รหัสอ้างอิง: <b>' + escapeHtml(subId) + '</b></p>';
+          if (sheetUrl) {
+            html += '<p style="margin:0;"><a href="' + escapeHtml(sheetUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-weight:600;">เปิดฐานข้อมูล Google Sheets</a></p>';
+          }
+          Swal.fire({
+            icon: 'success',
+            title: 'บันทึกข้อมูลสำเร็จ',
+            html: html,
+            confirmButtonText: 'ตกลง',
+            confirmButtonColor: '#0f766e'
+          });
+        } else {
+          showMessage('ok', 'บันทึกสำเร็จ รหัสอ้างอิง: ' + subId, sheetUrl, 'เปิดฐานข้อมูล Google Sheets');
+        }
+
         document.getElementById('surveyForm').reset();
         clearValidationMarkers();
         resetScoreTables();
@@ -620,7 +684,19 @@
         btn.disabled = false;
         btn.removeAttribute('aria-busy');
         btn.textContent = 'บันทึกข้อมูลเข้า Google Sheets';
-        showMessage('err', 'เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : String(err)));
+        var errMsg = err && err.message ? err.message : String(err);
+
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({
+            icon: 'error',
+            title: 'เกิดข้อผิดพลาด',
+            text: errMsg,
+            confirmButtonText: 'รับทราบ',
+            confirmButtonColor: '#b91c1c'
+          });
+        } else {
+          showMessage('err', 'เกิดข้อผิดพลาด: ' + errMsg);
+        }
       })
       .submitSurvey(payload);
   }
