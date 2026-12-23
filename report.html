@@ -774,7 +774,14 @@
       row.Problem_Detail,
       row.Submission_ID
     ].map(function(v) { return String(v || ''); }).join(' ');
-    return /\[TEST\]|\bTEST\b|ทดสอบระบบ|ข้อมูลทดสอบ/i.test(haystack);
+    return /\[.*TEST.*\]|\bTEST\b|ทดสอบระบบ|ข้อมูลทดสอบ|โรงเรียนทดสอบ/i.test(haystack);
+  }
+
+  function formatThaiPhone(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (/^[689]\d{8}$/.test(s)) return '0' + s;
+    if (/^[23457]\d{7}$/.test(s)) return '0' + s;
+    return s;
   }
 
   function getFilteredBaseSubmissions() {
