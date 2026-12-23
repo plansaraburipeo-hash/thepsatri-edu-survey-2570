@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <base target="_top" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="แบบรายงานสภาพปัญหาและความต้องการด้านการศึกษา (มรภ.เทพสตรี) ประจำปีงบประมาณ พ.ศ. 2571 สำหรับจัดส่งสำนักงานจังหวัดสระบุรี" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>แบบรายงานส่งสำนักงานจังหวัดสระบุรี (มรภ.เทพสตรี 2571) - ศธจ.สระบุรี</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ui-bg: #e2e8f0;
+      --ui-primary: #1e3a8a;
+      --ui-accent: #0f766e;
+      --ui-border: #cbd5e1;
+      --ui-text: #0f172a;
+      --ui-muted: #475569;
+      --ui-danger: #b91c1c;
+      --paper-width: 210mm;
+      --paper-pad-v: 18mm;
+      --paper-pad-h: 18mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ===== Control Toolbar (screen only) ===== */
+    .toolbar-wrap {
+      background: #fff;
+      border-bottom: 1px solid var(--ui-border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+    }
+
+    .tb-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tb-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tb-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ui-primary);
+      margin: 0;
+    }
+
+    .tb-sub {
+      font-size: 0.78rem;
+      color: var(--ui-muted);
+    }
+
+    .tb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s, background-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--ui-primary); color: #fff; }
+    .btn-word { background: #1d4ed8; color: #fff; }
+    .btn-accent { background: var(--ui-accent); color: #fff; }
+    .btn-ghost { background: #f8fafc; color: var(--ui-text); border-color: var(--ui-border); }
+    .btn-danger-ghost { background: #fff; color: var(--ui-danger); border-color: #fecaca; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
+
+    .status-bar {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+
+    .status-msg { display: flex; align-items: center; gap: 8px; color: var(--ui-text); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+    .dot.ok { background: #16a34a; }
+    .dot.warn { background: #d97706; }
+    .dot.err { background: #dc2626; }
+    .dot.loading { background: #2563eb; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .kpi-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      background: #eff6ff;
+      color: var(--ui-primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+    .pill.teal { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .pill.amber { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+
+    details.filter-panel {
+      margin-top: 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    details.filter-panel summary {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ui-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .filter-body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+    .filter-group-title {
+      font-weight: 600;
+      color: var(--ui-text);
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+    }
+    .filter-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 4px 0;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .filter-select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--ui-border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      background: #fff;
+    }
+    .school-list {
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid var(--ui-border);
+      border-radius: 6px;
+      background: #fff;
+      padding: 6px 8px;
+    }
+    .school-list-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .hint-text {
+      font-size: 0.73rem;
+      color: var(--ui-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== Paper Container ===== */
+    .stage {
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .paper {
+      width: var(--paper-width);
+      max-width: 100%;
+      min-height: 297mm;
+      background: #fff;
+      box-shadow: 0 6px 28px rgba(15, 23, 42, 0.14);
+      padding: var(--paper-pad-v) var(--paper-pad-h);
+      font-family: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+      font-size: 14.5pt;
+      line-height: 1.38;
+      color: #000;
+    }
+
+    .doc-header {
+      text-align: center;
+      font-weight: 700;
+      font-size: 16pt;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .doc-instructions {
+      font-size: 13pt;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      background: #fafafa;
+    }
+    .doc-instructions .inst-title { font-weight: 700; margin-bottom: 2px; }
+    .doc-instructions ol { margin: 2px 0 0; padding-left: 22px; }
+    .doc-instructions li { margin: 1px 0; }
+
+    .sec-title {
+      font-weight: 700;
+      font-size: 14.5pt;
+      margin: 14px 0 4px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sub-title {
+      font-weight: 700;
+      font-size: 14pt;
+      margin: 10px 0 4px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .issue-block {
+      margin-bottom: 12px;
+    }
+
+    table.form-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 10px;
+      font-size: 13.5pt;
+      line-height: 1.32;
+      table-layout: fixed;
+    }
+
+    table.form-table th,
+    table.form-table td {
+      border: 1px solid #000;
+      padding: 4px 6px;
+      vertical-align: top;
+      text-align: left;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    table.form-table th {
+      font-weight: 700;
+      background: #f1f5f9;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.form-table td.center { text-align: center; vertical-align: middle; }
+    table.form-table td.right { text-align: right; }
+    table.form-table td.col-key { width: 34%; font-weight: 400; }
+    table.form-table td.col-val { width: 66%; }
+    table.form-table tr { break-inside: avoid; page-break-inside: avoid; }
+    table.form-table tr.summary-row td {
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    /* Inline editable controls disguised as clean official text */
+    .edit-input,
+    .edit-textarea {
+      width: 100%;
+      border: 1px dashed #cbd5e1;
+      border-radius: 3px;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      color: #000;
+      padding: 1px 4px;
+    }
+    .edit-input:hover, .edit-textarea:hover,
+    .edit-input:focus, .edit-textarea:focus {
+      border-color: #2563eb;
+      background: #eff6ff;
+      outline: none;
+    }
+    .edit-textarea {
+      resize: vertical;
+      min-height: 40px;
+    }
+    .inline-input {
+      width: auto;
+      min-width: 90px;
+      display: inline-block;
+      border: none;
+      border-bottom: 1px dotted #475569;
+      background: transparent;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      color: #000;
+      padding: 0 3px;
+    }
+    .inline-input:focus {
+      border-bottom-color: #2563eb;
+      background: #eff6ff;
+      outline: none;
+    }
+
+    .cb-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 2px 0;
+    }
+    .cb-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 14px;
+    }
+    .cb-box {
+      font-family: 'Segoe UI Symbol', 'DejaVu Sans', 'Sarabun', sans-serif;
+      font-size: 13pt;
+      line-height: 1.25;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cb-toggle {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pre-line { white-space: pre-line; }
+    .small-note { font-size: 12.5pt; margin: -4px 0 8px; }
+    .muted-screen {
+      font-size: 10.5pt;
+      color: #475569;
+      font-style: italic;
+    }
+    .small-badge {
+      display: inline-block;
+      font-size: 11pt;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .suggest-lines {
+      margin-top: 6px;
+    }
+
+    .sig-block {
+      margin-top: 28px;
+      margin-left: auto;
+      width: 56%;
+      text-align: center;
+      font-size: 13.5pt;
+      line-height: 1.55;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sig-row { margin: 2px 0; }
+
+    .empty-db-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      max-width: var(--paper-width);
+      width: 100%;
+    }
+
+    /* Notice for print-only vs screen-only */
+    .print-only { display: none; }
+
+    /* ===== Responsive Preview on Small Screens ===== */
+    @media (max-width: 820px) {
+      .paper { padding: 14px; font-size: 12pt; }
+      table.form-table { font-size: 10.5pt; }
+      .sig-block { width: 85%; }
+    }
+
+    /* ===== A4 Print Styles ===== */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 16mm 15mm 16mm;
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .no-print, .toolbar-wrap, .empty-db-banner, .muted-screen { display: none !important; }
+      .print-only { display: inline !important; }
+      .stage { padding: 0 !important; gap: 0 !important; }
+      .paper {
+        width: auto !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        font-size: 13.5pt;
+        line-height: 1.32;
+      }
+      .doc-instructions {
+        background: #fff !important;
+        border: 1px solid #999 !important;
+      }
+      table.form-table th {
+        background: #e5e7eb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.form-table tr.summary-row td {
+        background: #f3f4f6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .edit-input, .edit-textarea, .inline-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        resize: none !important;
+      }
+      .inline-input {
+        border-bottom: 1px dotted #000 !important;
+      }
+      .page-break { page-break-before: always; break-before: page; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar-wrap no-print">
+  <div class="toolbar-inner">
+    <div class="tb-top">
+      <div class="tb-brand">
+        <h1 class="tb-title">แบบรายงานส่งสำนักงานจังหวัดสระบุรี (มรภ.เทพสตรี ประจำปีงบประมาณ พ.ศ. 2571)</h1>
+        <span class="tb-sub">อ้างอิงหนังสือจังหวัดสระบุรี ด่วนที่สุด ที่ สบ 0017.2/ว 8972 ลงวันที่ 19 ธันวาคม 2569 (ข้อ 3.4 ด้านการศึกษา) — ส่ง srb.strat@gmail.com</span>
+      </div>
+      <div class="tb-actions">
+        <button type="button" class="btn btn-accent" id="btnRefresh" onclick="loadFromDatabase()">ดึงข้อมูลล่าสุด</button>
+        <button type="button" class="btn btn-word" onclick="exportToWord()">ดาวน์โหลด Word (.doc)</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+        <a href="index.html" class="btn btn-ghost" id="surveyLink" style="text-decoration:none;">ไปหน้าแบบสำรวจ</a>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-msg">
+        <span class="dot loading" id="statusDot"></span>
+        <span id="statusText">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</span>
+      </div>
+      <div class="kpi-pills" id="kpiPills">
+        <span class="pill">โรงเรียน: -</span>
+      </div>
+    </div>
+
+    <details class="filter-panel">
+      <summary>ตัวเลือกการกรอง การจัดกลุ่มประเด็น และการแสดงผล</summary>
+      <div class="filter-body">
+        <div>
+          <div class="filter-group-title">รูปแบบตาราง 3.4 ก. (ประเด็นปัญหา)</div>
+          <select id="groupMode" class="filter-select" onchange="onOptionChange()">
+            <option value="by_school">แยกรายโรงเรียน / รายข้อเสนอ (1 ชุดต่อ 1 รายการ)</option>
+            <option value="by_subprogram">จัดกลุ่มตามแผนงานย่อย (ไม่เกิน 2 ประเด็นหลัก)</option>
+            <option value="combined">สรุปรวมเป็น 1 ประเด็นหลัก (ภาพรวมทั้งจังหวัด)</option>
+          </select>
+
+          <div class="filter-group-title" style="margin-top:10px;">ตัวเลือกเอกสาร</div>
+          <label class="filter-check"><input type="checkbox" id="optExcludeTest" checked onchange="onFilterChange()" /> ซ่อนรายการทดสอบ ([TEST] / TEST)</label>
+          <label class="filter-check"><input type="checkbox" id="optShowInst" checked onchange="renderReport()" /> แสดงส่วน “คำชี้แจง” ด้านบน</label>
+          <label class="filter-check"><input type="checkbox" id="optThaiDigits" onchange="renderReport()" /> แสดงตัวเลขเป็นเลขไทย (๑ ๒ ๓)</label>
+          <label class="filter-check"><input type="checkbox" id="optPageBreak" checked onchange="renderReport()" /> แบ่งหน้าก่อนตาราง ข. และส่วนที่ 4 (เหมาะกับพิมพ์)</label>
+        </div>
+
+        <div>
+          <div class="filter-group-title">เลือกรายการโรงเรียนที่นำมารายงาน</div>
+          <div class="school-list-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAllSchools(true)">เลือกทั้งหมด</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAllSchools(false)">ไม่เลือก</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="resetAgencyEdits()">ล้างค่าที่แก้เอง</button>
+          </div>
+          <div class="school-list" id="schoolFilterList">
+            <span class="hint-text">ยังไม่มีข้อมูลจากฐานข้อมูล</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="filter-group-title">ลิงก์ฐานข้อมูล / นำเข้าข้อมูลสำรอง (JSON)</div>
+          <div id="sheetLinkWrap" class="hint-text">กำลังรอข้อมูลลิงก์ Google Sheets...</div>
+          <div style="margin-top:8px;">
+            <label for="jsonImportFile" class="btn btn-ghost btn-sm" style="cursor:pointer;">นำเข้าไฟล์ JSON สำรอง</label>
+            <input type="file" id="jsonImportFile" accept=".json,application/json" style="display:none;" onchange="handleJsonImport(event)" />
+          </div>
+          <div class="hint-text">ข้อมูลส่วนของหน่วยงาน (ส่วนที่ 1, 2.2, 2.3, 5 และผู้ลงนาม) จะถูกบันทึกอัตโนมัติในเบราว์เซอร์นี้</div>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="stage">
+  <div id="bannerBox" class="empty-db-banner no-print" style="display:none;"></div>
+  <article class="paper" id="reportPaper">
+    <!-- Rendered dynamically -->
+  </article>
+</div>
+
+<script>
+  // Universal RPC Bridge (works natively inside GAS Web App AND standalone on GitHub Pages)
+  (function() {
+    var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbx28hUSUp2oxAEWgVPZK7rdvXQqReWDH9YN2qQusnq_x1djBcVmn4kDLC2ybabPv2TgvA/exec';
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      window.google = window.google || {};
+      window.google.script = window.google.script || {};
+
+      function createRpcProxy(successHandler, failureHandler, userObject) {
+        return new Proxy({}, {
+          get: function(target, prop) {
+            if (prop === 'withSuccessHandler') return function(fn) { return createRpcProxy(fn, failureHandler, userObject); };
+            if (prop === 'withFailureHandler') return function(fn) { return createRpcProxy(successHandler, fn, userObject); };
+            if (prop === 'withUserObject') return function(obj) { return createRpcProxy(successHandler, failureHandler, obj); };
+            return function() {
+              var args = Array.prototype.slice.call(arguments);
+              var endpoint = window.SURVEY_API_URL || DEFAULT_GAS_URL;
+              if (!endpoint || endpoint.indexOf('https://script.google.com/') !== 0) {
+                if (typeof failureHandler === 'function') {
+                  failureHandler(new Error('ยังไม่ได้ตั้งค่า GAS Web App URL สำหรับดึงข้อมูล'), userObject);
+                }
+                return;
+              }
+              var payload = { functionName: prop, args: args };
+              var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+              var timeoutId = controller ? setTimeout(function() { controller.abort(); }, 45000) : null;
+
+              fetch(endpoint, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload),
+                signal: controller ? controller.signal : undefined
+              })
+                .then(function(res) {
+                  if (timeoutId) clearTimeout(timeoutId);
+                  if (!res.ok) throw new Error('HTTP ' + res.status);
+                  return res.json();
+                })
+                .then(function(data) {
+                  if (data && data.__rpc_error) {
+                    if (typeof failureHandler === 'function') failureHandler(new Error(data.__rpc_error), userObject);
+                    return;
+                  }
+                  if (typeof successHandler === 'function') successHandler(data, userObject);
+                })
+                .catch(function(err) {
+                  if (timeoutId) clearTimeout(timeoutId);
+                  var msgErr = err && err.name === 'AbortError'
+                    ? new Error('หมดเวลาเชื่อมต่อเซิร์ฟเวอร์ กรุณาลองใหม่อีกครั้ง')
+                    : (err instanceof Error ? err : new Error(String(err)));
+                  if (typeof failureHandler === 'function') failureHandler(msgErr, userObject);
+                });
+            };
+          }
+        });
+      }
+      window.google.script.run = createRpcProxy(null, null, null);
+    } else {
+      // Running inside GAS HtmlService: adjust survey link
+      var surveyLink = document.getElementById('surveyLink');
+      if (surveyLink) surveyLink.href = '?';
+    }
+  })();
+
+  // ===== Constants matching exact official PDF form =====
+  var STORAGE_KEY = 'thepsatri_report_agency_state_v1';
+
+  var SUB_PROGRAM_OPTIONS = [
+    'พัฒนาโรงเรียน ครู และความฉลาดรู้ของนักเรียน (การอ่าน คณิตศาสตร์ วิทยาศาสตร์)',
+    'พัฒนาเยาวชนและกระบวนการวิศวกรสังคม (นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน)'
+  ];
+
+  var UNI_NEED_OPTIONS = [
+    'พัฒนาการอ่าน คณิตศาสตร์ วิทยาศาสตร์ของนักเรียน',
+    'พัฒนาครูด้านการจัดการเรียนรู้เชิงสมรรถนะ',
+    'สนับสนุนโรงเรียนขนาดเล็ก',
+    'ทักษะอาชีพและทักษะชีวิตของเยาวชน',
+    'ให้นักศึกษาลงพื้นที่ร่วมแก้ปัญหาชุมชน'
+  ];
+
+  var OUTCOME_OPTIONS = [
+    'คะแนนความฉลาดรู้ของนักเรียนเพิ่มขึ้น',
+    'ครูนำนวัตกรรมการสอนไปใช้จริง',
+    'เกิดโรงเรียนต้นแบบ',
+    'ชุมชนได้รับการแก้ปัญหาร่วมกับนักศึกษา'
+  ];
+
+  var SUPPORT_OPTIONS = ['งบประมาณ', 'บุคลากร', 'สถานที่', 'ยานพาหนะ'];
+
+  var PROVINCE_OPTIONS = ['ลพบุรี', 'สิงห์บุรี', 'สระบุรี'];
+
+  var PRIORITY_AREA_OPTIONS = [
+    'พื้นที่ที่มีครัวเรือนยากจนหรือรายได้ต่ำ',
+    'พื้นที่ประสบภัยซ้ำซาก',
+    'พื้นที่ห่างไกล'
+  ];
+
+  var FOLLOWUP_OPTIONS = ['ยินดีทุกพื้นที่', 'ยินดีบางพื้นที่', 'ไม่สะดวก'];
+
+  // ===== State =====
+  var dbData = {
+    spreadsheetName: '',
+    spreadsheetUrl: '',
+    generatedAt: '',
+    submissions: [],
+    rtScores: [],
+    ntScores: [],
+    onetScores: []
+  };
+
+  var selectedSubIds = null; // Set of Submission_ID (null = all visible)
+  var lastDerived = { allFollowup: [], allSupport: [] };
+
+  function defaultAgencyState() {
+    var today = new Date();
+    var thMonths = [
+      'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+    ];
+    return {
+      provinces: ['สระบุรี'],
+      agencyName: 'สำนักงานศึกษาธิการจังหวัดสระบุรี',
+      respondentName: '',
+      position: '',
+      phone: '0 3635 1828 ต่อ 103',
+      contactEmailLine: '',
+      overrideSec21: null, // null = auto from DB
+      priorityAreas: [],
+      priorityAreaOther: '',
+      existingProjects: '',
+      overrideSec41: null, // null = auto from DB
+      overrideSec41Areas: null,
+      overrideSec42: null,
+      overrideSec43: null,
+      sec43Other: '',
+      overrideSec44: null,
+      suggestions: '',
+      signerName: '',
+      signerPosition: '',
+      signDay: String(today.getDate()),
+      signMonth: thMonths[today.getMonth()],
+      signYear: String(today.getFullYear() + 543)
+    };
+  }
+
+  var agencyState = loadAgencyState();
+
+  function loadAgencyState() {
+    var base = defaultAgencyState();
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      var parsed = JSON.parse(raw);
+      return Object.assign(base, parsed || {});
+    } catch (e) {
+      return base;
+    }
+  }
+
+  function saveAgencyState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(agencyState));
+    } catch (e) {
+      // ignore storage quota errors
+    }
+  }
+
+  function resetAgencyEdits() {
+    agencyState = defaultAgencyState();
+    saveAgencyState();
+    renderReport();
+  }
+
+  // ===== Helpers =====
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toDisplayDigits(str) {
+    var s = String(str == null ? '' : str);
+    var useThai = document.getElementById('optThaiDigits') && document.getElementById('optThaiDigits').checked;
+    if (!useThai) return s;
+    var map = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+    return s.replace(/[0-9]/g, function(d) { return map[Number(d)]; });
+  }
+
+  function fmtText(str) {
+    return escapeHtml(toDisplayDigits(str));
+  }
+
+  function splitPipes(val) {
+    if (!val) return [];
+    return String(val).split('|').map(function(x) { return x.trim(); }).filter(Boolean);
+  }
+
+  function uniqueList(arr) {
+    var seen = {};
+    var out = [];
+    arr.forEach(function(item) {
+      var s = String(item || '').trim();
+      if (s && !seen[s]) {
+        seen[s] = true;
+        out.push(s);
+      }
+    });
+    return out;
+  }
+
+  function isTestSubmission(row) {
+    var haystack = [
+      row.School_Name,
+      row.Respondent_Name,
+      row.Issue_Title,
+      row.Problem_Detail,
+      row.Submission_ID
+    ].map(function(v) { return String(v || ''); }).join(' ');
+    return /\[TEST\]|\bTEST\b|ทดสอบระบบ|ข้อมูลทดสอบ/i.test(haystack);
+  }
+
+  function getFilteredBaseSubmissions() {
+    var excludeTest = document.getElementById('optExcludeTest').checked;
+    return (dbData.submissions || []).filter(function(r) {
+      return excludeTest ? !isTestSubmission(r) : true;
+    });
+  }
+
+  function getActiveSubmissions() {
+    var base = getFilteredBaseSubmissions();
+    if (!selectedSubIds) return base;
+    return base.filter(function(r) { return selectedSubIds[r.Submission_ID]; });
+  }
+
+  function setStatus(kind, text) {
+    var dot = document.getElementById('statusDot');
+    var txt = document.getElementById('statusText');
+    dot.className = 'dot ' + kind;
+    txt.textContent = text;
+  }
+
+  function setBanner(htmlText, isShow) {
+    var box = document.getElementById('bannerBox');
+    if (!isShow) {
+      box.style.display = 'none';
+      box.textContent = '';
+      return;
+    }
+    box.style.display = 'block';
+    box.innerHTML = htmlText;
+  }
+
+  function cbSymbol(checked) {
+    return checked ? '&#9745;' : '&#9744;';
+  }
+
+  function valOrEmpty(v) {
+    var s = String(v == null ? '' : v).trim();
+    return s;
+  }
+
+  function isSmallSchool(row) {
+    var count = Number(row.Student_Count || 0);
+    if (String(row.Is_Small_School_LE_120 || '').indexOf('ใช่') === 0) return true;
+    return count > 0 && count <= 120;
+  }
+
+  function isModelReady(row) {
+    return String(row.Model_School_Ready || '').indexOf('พร้อมพัฒนา') !== -1;
+  }
+
+  // ===== Data Fetching =====
+  function loadFromDatabase() {
+    var btn = document.getElementById('btnRefresh');
+    if (btn) btn.disabled = true;
+    setStatus('loading', 'กำลังดึงข้อมูลล่าสุดจากฐานข้อมูล Google Sheets...');
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (btn) btn.disabled = false;
+        if (!res || !res.ok) {
+          setStatus('err', 'รูปแบบข้อมูลที่ได้รับไม่ถูกต้อง');
+          return;
+        }
+        applyDatabasePayload(res, 'เชื่อมต่อฐานข้อมูลสำเร็จ');
+      })
+      .withFailureHandler(function(err) {
+        if (btn) btn.disabled = false;
+        var errMsg = err && err.message ? err.message : String(err);
+        setStatus('err', 'ไม่สามารถดึงข้อมูลจากฐานข้อมูลได้: ' + errMsg);
+        setBanner(
+          '<strong>หมายเหตุ:</strong> ยังไม่สามารถเชื่อมต่อฐานข้อมูลออนไลน์ได้ (' + escapeHtml(errMsg) + ') ' +
+          'หากเพิ่งอัปเดตโค้ด กรุณาตรวจสอบการ Deploy GAS Web App เวอร์ชันล่าสุด หรือใช้ปุ่ม “นำเข้าไฟล์ JSON สำรอง” ในแถบตัวกรองด้านบน ' +
+          '— อย่างไรก็ตามคุณสามารถกรอกแบบฟอร์มเปล่าและสั่งพิมพ์/ดาวน์โหลด Word ได้ทันที',
+          true
+        );
+        renderReport();
+      })
+      .getReportData();
+  }
+
+  function applyDatabasePayload(res, prefixMsg) {
+    dbData = {
+      spreadsheetName: res.spreadsheetName || '',
+      spreadsheetUrl: res.spreadsheetUrl || '',
+      generatedAt: res.generatedAt || '',
+      submissions: Array.isArray(res.submissions) ? res.submissions : [],
+      rtScores: Array.isArray(res.rtScores) ? res.rtScores : [],
+      ntScores: Array.isArray(res.ntScores) ? res.ntScores : [],
+      onetScores: Array.isArray(res.onetScores) ? res.onetScores : []
+    };
+
+    var totalAll = dbData.submissions.length;
+    var testCount = dbData.submissions.filter(isTestSubmission).length;
+
+    if (selectedSubIds === null) {
+      selectedSubIds = null; // keep all visible selected
+    }
+
+    var sheetWrap = document.getElementById('sheetLinkWrap');
+    if (sheetWrap) {
+      if (dbData.spreadsheetUrl && dbData.spreadsheetUrl.indexOf('https://') === 0) {
+        sheetWrap.innerHTML = 'ชีต: <a href="' + escapeHtml(dbData.spreadsheetUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(dbData.spreadsheetName || 'เปิด Google Sheets') + '</a>';
+      } else {
+        sheetWrap.textContent = dbData.spreadsheetName || 'ข้อมูลนำเข้าแบบออฟไลน์';
+      }
+    }
+
+    setStatus('ok', prefixMsg + ' • พบข้อมูลทั้งหมด ' + totalAll + ' รายการ' +
+      (testCount > 0 ? ' (ข้อมูลทดสอบ ' + testCount + ' รายการ)' : '') +
+      (dbData.generatedAt ? ' • อัปเดต ' + dbData.generatedAt : ''));
+
+    rebuildSchoolFilterList();
+    renderReport();
+  }
+
+  function handleJsonImport(ev) {
+    var file = ev.target && ev.target.files ? ev.target.files[0] : null;
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var parsed = JSON.parse(String(reader.result || '{}'));
+        applyDatabasePayload(parsed, 'นำเข้าไฟล์ JSON สำเร็จ');
+      } catch (e) {
+        setStatus('err', 'ไฟล์ JSON ไม่ถูกต้อง: ' + e.message);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+    ev.target.value = '';
+  }
+
+  // ===== Filters =====
+  function rebuildSchoolFilterList() {
+    var listEl = document.getElementById('schoolFilterList');
+    var base = getFilteredBaseSubmissions();
+    if (base.length === 0) {
+      listEl.innerHTML = '<span class="hint-text">ไม่มีรายการที่ตรงเงื่อนไข</span>';
+      return;
+    }
+
+    var html = '';
+    base.forEach(function(row) {
+      var id = row.Submission_ID || '';
+      var checked = !selectedSubIds || !!selectedSubIds[id];
+      var isT = isTestSubmission(row);
+      html += '<label class="filter-check">' +
+        '<input type="checkbox" class="school-cb" value="' + escapeHtml(id) + '"' + (checked ? ' checked' : '') + ' onchange="onSchoolCheckChange()" />' +
+        '<span>' + escapeHtml(row.School_Name || '(ไม่ระบุชื่อโรงเรียน)') +
+        (row.Subdistrict_District ? ' <span class="hint-text">(' + escapeHtml(row.Subdistrict_District) + ')</span>' : '') +
+        (isT ? ' <strong style="color:#b45309;">[TEST]</strong>' : '') +
+        '</span></label>';
+    });
+    listEl.innerHTML = html;
+  }
+
+  function onFilterChange() {
+    selectedSubIds = null;
+    rebuildSchoolFilterList();
+    renderReport();
+  }
+
+  function onSchoolCheckChange() {
+    var boxes = document.querySelectorAll('.school-cb');
+    var map = {};
+    boxes.forEach(function(cb) {
+      if (cb.checked) map[cb.value] = true;
+    });
+    selectedSubIds = map;
+    renderReport();
+  }
+
+  function toggleAllSchools(checkAll) {
+    var boxes = document.querySelectorAll('.school-cb');
+    var map = {};
+    boxes.forEach(function(cb) {
+      cb.checked = checkAll;
+      if (checkAll) map[cb.value] = true;
+    });
+    selectedSubIds = checkAll ? map : {};
+    renderReport();
+  }
+
+  function onOptionChange() {
+    renderReport();
+  }
+
+  // ===== Aggregations from DB =====
+  function getDbDerived(activeRows) {
+    var activeIdMap = {};
+    activeRows.forEach(function(r) {
+      if (r.Submission_ID) activeIdMap[r.Submission_ID] = r;
+    });
+
+    var rtRows = (dbData.rtScores || []).filter(function(r) { return activeIdMap[r.Submission_ID]; });
+    var ntRows = (dbData.ntScores || []).filter(function(r) { return activeIdMap[r.Submission_ID]; });
+    var onetRows = (dbData.onetScores || []).filter(function(r) { return activeIdMap[r.Submission_ID]; });
+
+    var allProvIssues = uniqueList([].concat.apply([], activeRows.map(function(r) { return splitPipes(r.Provincial_Issues); })));
+    var allSubPrograms = uniqueList([].concat.apply([], activeRows.map(function(r) { return splitPipes(r.Sub_Programs); })));
+    var allUniNeeds = uniqueList([].concat.apply([], activeRows.map(function(r) { return splitPipes(r.University_Needs); })));
+    var allOutcomes = uniqueList([].concat.apply([], activeRows.map(function(r) { return splitPipes(r.Expected_Outcomes); })));
+    var allSupport = uniqueList([].concat.apply([], activeRows.map(function(r) { return splitPipes(r.Support_Resources); })));
+    var allDatabases = uniqueList(activeRows.map(function(r) { return valOrEmpty(r.Available_Databases); }));
+    var allUnavail = uniqueList(activeRows.map(function(r) { return valOrEmpty(r.Unavailable_Period); }));
+    var allFollowup = uniqueList(activeRows.map(function(r) { return valOrEmpty(r.Followup_Ready); }));
+    var allFollowupAreas = uniqueList(activeRows.map(function(r) {
+      var area = valOrEmpty(r.Followup_Areas);
+      if (!area) return '';
+      return activeRows.length > 1 && r.School_Name ? r.School_Name + ': ' + area : area;
+    }));
+
+    var smallCount = activeRows.filter(isSmallSchool).length;
+    var modelCount = activeRows.filter(isModelReady).length;
+    var totalStudents = activeRows.reduce(function(sum, r) { return sum + (Number(r.Student_Count) || 0); }, 0);
+    var totalTeachers = activeRows.reduce(function(sum, r) { return sum + (Number(r.Teacher_Count) || 0); }, 0);
+
+    var socialEngRows = activeRows.filter(function(r) {
+      return valOrEmpty(r.SocialEng_Problem) !== '' || valOrEmpty(r.SocialEng_Area) !== '' || valOrEmpty(r.SocialEng_Time) !== '';
+    });
+
+    var evalRecords = buildAssessmentRecords(activeRows, rtRows, ntRows, onetRows);
+
+    return {
+      rtRows: rtRows,
+      ntRows: ntRows,
+      onetRows: onetRows,
+      evalRecords: evalRecords,
+      socialEngRows: socialEngRows,
+      allProvIssues: allProvIssues,
+      allSubPrograms: allSubPrograms,
+      allUniNeeds: allUniNeeds,
+      allOutcomes: allOutcomes,
+      allSupport: allSupport,
+      allDatabases: allDatabases,
+      allUnavail: allUnavail,
+      allFollowup: allFollowup,
+      allFollowupAreas: allFollowupAreas,
+      smallCount: smallCount,
+      modelCount: modelCount,
+      totalStudents: totalStudents,
+      totalTeachers: totalTeachers
+    };
+  }
+
+  function formatRtResult(r) {
+    var parts = [];
+    if (valOrEmpty(r.Reading_Aloud) !== '') parts.push('อ่านออกเสียง ' + r.Reading_Aloud);
+    if (valOrEmpty(r.Reading_Comp) !== '') parts.push('อ่านรู้เรื่อง ' + r.Reading_Comp);
+    if (valOrEmpty(r.Total_2_Parts) !== '') parts.push('รวม 2 ด้าน ' + r.Total_2_Parts);
+    if (valOrEmpty(r.SD) !== '') parts.push('S.D. ' + r.SD);
+    var pcts = [];
+    if (valOrEmpty(r.Pct_Excellent) !== '') pcts.push('ดีมาก ' + r.Pct_Excellent + '%');
+    if (valOrEmpty(r.Pct_Good) !== '') pcts.push('ดี ' + r.Pct_Good + '%');
+    if (valOrEmpty(r.Pct_Fair) !== '') pcts.push('พอใช้ ' + r.Pct_Fair + '%');
+    if (valOrEmpty(r.Pct_Improve) !== '') pcts.push('ปรับปรุง ' + r.Pct_Improve + '%');
+    if (pcts.length > 0) parts.push('(' + pcts.join(', ') + ')');
+    return parts.join(' ');
+  }
+
+  function formatNtResult(r) {
+    var parts = [];
+    if (valOrEmpty(r.Math_Score) !== '') parts.push('คณิตศาสตร์ ' + r.Math_Score);
+    if (valOrEmpty(r.Thai_Score) !== '') parts.push('ภาษาไทย ' + r.Thai_Score);
+    if (valOrEmpty(r.Total_2_Parts) !== '') parts.push('รวม 2 ด้าน ' + r.Total_2_Parts);
+    if (valOrEmpty(r.SD) !== '') parts.push('S.D. ' + r.SD);
+    var pcts = [];
+    if (valOrEmpty(r.Pct_Excellent) !== '') pcts.push('ดีมาก ' + r.Pct_Excellent + '%');
+    if (valOrEmpty(r.Pct_Good) !== '') pcts.push('ดี ' + r.Pct_Good + '%');
+    if (valOrEmpty(r.Pct_Fair) !== '') pcts.push('พอใช้ ' + r.Pct_Fair + '%');
+    if (valOrEmpty(r.Pct_Improve) !== '') pcts.push('ปรับปรุง ' + r.Pct_Improve + '%');
+    if (pcts.length > 0) parts.push('(' + pcts.join(', ') + ')');
+    return parts.join(' ');
+  }
+
+  function formatOnetResult(r) {
+    var parts = [];
+    if (valOrEmpty(r.Thai_Score) !== '') parts.push('ภาษาไทย ' + r.Thai_Score);
+    if (valOrEmpty(r.Math_Score) !== '') parts.push('คณิตศาสตร์ ' + r.Math_Score);
+    if (valOrEmpty(r.Science_Score) !== '') parts.push('วิทยาศาสตร์ ' + r.Science_Score);
+    if (valOrEmpty(r.English_Score) !== '') parts.push('ภาษาอังกฤษ ' + r.English_Score);
+    if (valOrEmpty(r.Notes) !== '') parts.push('(' + r.Notes + ')');
+    return parts.join(' ');
+  }
+
+  function buildAssessmentRecords(activeRows, rtRows, ntRows, onetRows) {
+    var records = [];
+    rtRows.forEach(function(r) {
+      records.push({
+        school: r.School_Name || '',
+        type: 'RT (ป.1)',
+        year: r.Academic_Year || '-',
+        result: formatRtResult(r) || '-'
+      });
+    });
+    ntRows.forEach(function(r) {
+      records.push({
+        school: r.School_Name || '',
+        type: 'NT (ป.3)',
+        year: r.Academic_Year || '-',
+        result: formatNtResult(r) || '-'
+      });
+    });
+    onetRows.forEach(function(r) {
+      records.push({
+        school: r.School_Name || '',
+        type: 'O-NET' + (r.Grade_Level ? ' (' + r.Grade_Level + ')' : ''),
+        year: r.Academic_Year || '-',
+        result: formatOnetResult(r) || '-'
+      });
+    });
+    activeRows.forEach(function(r) {
+      if (valOrEmpty(r.Other_Assessment) !== '') {
+        records.push({
+          school: r.School_Name || '',
+          type: 'อื่น ๆ',
+          year: '-',
+          result: valOrEmpty(r.Other_Assessment)
+        });
+      }
+    });
+    return records;
+  }
+
+  function buildIssueGroups(activeRows, mode) {
+    if (activeRows.length === 0) {
+      return [{
+        number: 1,
+        subPrograms: [],
+        issueTitle: '',
+        problemDetail: '',
+        provIssues: [],
+        uniNeeds: [],
+        uniNeedsOther: [],
+        outcomes: [],
+        outcomesOther: [],
+        schoolCount: 0,
+        teacherCount: 0,
+        studentCount: 0,
+        gradeLevels: '',
+        partners: '',
+        coordinators: ''
+      }];
+    }
+
+    function summarizeRows(rows, num, forcedTitle, forcedSubPrograms) {
+      var subs = forcedSubPrograms || uniqueList([].concat.apply([], rows.map(function(r) { return splitPipes(r.Sub_Programs); })));
+      var titles = uniqueList(rows.map(function(r) { return valOrEmpty(r.Issue_Title); }));
+      var provs = uniqueList([].concat.apply([], rows.map(function(r) { return splitPipes(r.Provincial_Issues); })));
+      var needs = uniqueList([].concat.apply([], rows.map(function(r) { return splitPipes(r.University_Needs); })));
+      var outs = uniqueList([].concat.apply([], rows.map(function(r) { return splitPipes(r.Expected_Outcomes); })));
+
+      var detailLines = rows.map(function(r) {
+        var prefix = rows.length > 1 ? ('• ' + (r.School_Name || 'ไม่ระบุโรงเรียน') + ': ') : '';
+        var detail = valOrEmpty(r.Problem_Detail);
+        if (valOrEmpty(r.Target_Group) && rows.length > 1) {
+          return prefix + detail + ' (กลุ่มเป้าหมาย: ' + valOrEmpty(r.Target_Group) + ')';
+        }
+        return prefix + detail;
+      }).filter(Boolean);
+
+      var partnerLines = uniqueList(rows.map(function(r) {
+        var p = valOrEmpty(r.Partners);
+        if (!p) return '';
+        return rows.length > 1 && r.School_Name ? ('• ' + r.School_Name + ': ' + p) : p;
+      }));
+
+      var coordLines = uniqueList(rows.map(function(r) {
+        var c = valOrEmpty(r.Coordinator);
+        if (!c) return '';
+        return rows.length > 1 && r.School_Name ? ('• ' + r.School_Name + ': ' + c) : c;
+      }));
+
+      var grades = uniqueList(rows.map(function(r) { return valOrEmpty(r.Grade_Levels); })).join(', ');
+
+      return {
+        number: num,
+        subPrograms: subs,
+        issueTitle: forcedTitle || titles.join(' / '),
+        problemDetail: detailLines.join('\n'),
+        provIssues: provs,
+        uniNeeds: needs,
+        uniNeedsOther: needs.filter(function(n) { return UNI_NEED_OPTIONS.indexOf(n) === -1; }),
+        outcomes: outs,
+        outcomesOther: outs.filter(function(o) { return OUTCOME_OPTIONS.indexOf(o) === -1; }),
+        schoolCount: rows.length,
+        teacherCount: rows.reduce(function(s, r) { return s + (Number(r.Teacher_Count) || 0); }, 0),
+        studentCount: rows.reduce(function(s, r) { return s + (Number(r.Student_Count) || 0); }, 0),
+        gradeLevels: grades,
+        targetNote: rows.length === 1 ? valOrEmpty(rows[0].Target_Group) : '',
+        partners: partnerLines.join('\n'),
+        coordinators: coordLines.join('\n')
+      };
+    }
+
+    if (mode === 'combined') {
+      return [summarizeRows(activeRows, 1, null, null)];
+    }
+
+    if (mode === 'by_subprogram') {
+      var groups = [];
+      SUB_PROGRAM_OPTIONS.forEach(function(sp) {
+        var matched = activeRows.filter(function(r) {
+          return splitPipes(r.Sub_Programs).indexOf(sp) !== -1;
+        });
+        if (matched.length > 0) {
+          groups.push(summarizeRows(matched, groups.length + 1, null, [sp]));
+        }
+      });
+      var unmatched = activeRows.filter(function(r) {
+        var sps = splitPipes(r.Sub_Programs);
+        return sps.length === 0 || sps.every(function(sp) { return SUB_PROGRAM_OPTIONS.indexOf(sp) === -1; });
+      });
+      if (unmatched.length > 0) {
+        groups.push(summarizeRows(unmatched, groups.length + 1, null, null));
+      }
+      return groups.length > 0 ? groups : [summarizeRows(activeRows, 1, null, null)];
+    }
+
+    // default: by_school (1 table per submission)
+    return activeRows.map(function(row, idx) {
+      var labelPrefix = row.School_Name ? ('[' + row.School_Name + '] ') : '';
+      return summarizeRows([row], idx + 1, labelPrefix + valOrEmpty(row.Issue_Title), null);
+    });
+  }
+
+  // ===== Render KPI Pills & Banner =====
+  function updateKpisAndBanner(activeRows, derived) {
+    var totalAll = (dbData.submissions || []).length;
+    var testCount = (dbData.submissions || []).filter(isTestSubmission).length;
+    var excludeTest = document.getElementById('optExcludeTest').checked;
+
+    var pills = [
+      '<span class="pill">โรงเรียนที่เลือก: ' + activeRows.length + '</span>',
+      '<span class="pill teal">ขนาดเล็ก (≤120): ' + derived.smallCount + '</span>',
+      '<span class="pill teal">พร้อมต้นแบบ: ' + derived.modelCount + '</span>',
+      '<span class="pill">RT/NT/O-NET: ' + (derived.rtRows.length + derived.ntRows.length + derived.onetRows.length) + '</span>',
+      '<span class="pill amber">วิศวกรสังคม: ' + derived.socialEngRows.length + '</span>'
+    ];
+    document.getElementById('kpiPills').innerHTML = pills.join('');
+
+    if (totalAll > 0 && activeRows.length === 0 && excludeTest && testCount === totalAll) {
+      setBanner(
+        '<strong>แจ้งเตือน:</strong> ข้อมูลทั้ง ' + totalAll + ' รายการในฐานข้อมูลตอนนี้ถูกระบุว่าเป็นข้อมูลทดสอบ ([TEST]) ' +
+        'จึงถูกซ่อนไว้ตามค่าเริ่มต้น — คุณสามารถเปิดดูตัวอย่างรายงานได้โดยเอาติ๊กถูก “ซ่อนรายการทดสอบ” ในแถบตัวกรองออก',
+        true
+      );
+    } else if (totalAll > 0 && testCount > 0 && excludeTest) {
+      setBanner(
+        'ซ่อนรายการทดสอบ ([TEST]) อัตโนมัติจำนวน <strong>' + testCount + '</strong> รายการ ' +
+        '(แสดงเฉพาะข้อมูลจริง <strong>' + activeRows.length + '</strong> รายการ)',
+        true
+      );
+    } else if (totalAll > 0) {
+      setBanner('', false);
+    }
+  }
+
+  // ===== Editable Agency Field Handlers =====
+  function bindAgencyInput(key, value) {
+    agencyState[key] = value;
+    saveAgencyState();
+    // sync signer if blank
+    if (key === 'respondentName' && !agencyState.signerName) {
+      var sn = document.getElementById('inp-signerName');
+      if (sn && !sn.dataset.touched) sn.value = value;
+    }
+    if (key === 'position' && !agencyState.signerPosition) {
+      var sp = document.getElementById('inp-signerPosition');
+      if (sp && !sp.dataset.touched) sp.value = value;
+    }
+  }
+
+  function toggleArrayField(key, val) {
+    var arr = Array.isArray(agencyState[key]) ? agencyState[key].slice() : [];
+    var idx = arr.indexOf(val);
+    if (idx === -1) arr.push(val);
+    else arr.splice(idx, 1);
+    agencyState[key] = arr;
+    saveAgencyState();
+    renderReport();
+  }
+
+  function toggleDerivedArrayField(key, val) {
+    var currentDerivedArr = key === 'overrideSec41' ? (lastDerived.allFollowup || []) : (lastDerived.allSupport || []);
+    var base = Array.isArray(agencyState[key]) ? agencyState[key].slice() : currentDerivedArr.slice();
+    var idx = base.indexOf(val);
+    if (idx === -1) base.push(val);
+    else base.splice(idx, 1);
+    agencyState[key] = base;
+    saveAgencyState();
+    renderReport();
+  }
+
+  // ===== Main Report Renderer =====
+  function renderReport() {
+    var activeRows = getActiveSubmissions();
+    var derived = getDbDerived(activeRows);
+    lastDerived = derived;
+    var groupMode = document.getElementById('groupMode').value;
+    var showInst = document.getElementById('optShowInst').checked;
+    var usePageBreak = document.getElementById('optPageBreak').checked;
+
+    updateKpisAndBanner(activeRows, derived);
+
+    var issueGroups = buildIssueGroups(activeRows, groupMode);
+
+    var sec21Value = agencyState.overrideSec21 !== null
+      ? agencyState.overrideSec21
+      : derived.allProvIssues.join('\n');
+
+    var sec41Selected = agencyState.overrideSec41 !== null
+      ? agencyState.overrideSec41
+      : derived.allFollowup;
+
+    var sec41Areas = agencyState.overrideSec41Areas !== null
+      ? agencyState.overrideSec41Areas
+      : derived.allFollowupAreas.join('; ');
+
+    var sec42Value = agencyState.overrideSec42 !== null
+      ? agencyState.overrideSec42
+      : derived.allDatabases.join('\n');
+
+    var sec43Selected = agencyState.overrideSec43 !== null
+      ? agencyState.overrideSec43
+      : derived.allSupport;
+
+    var sec44Value = agencyState.overrideSec44 !== null
+      ? agencyState.overrideSec44
+      : derived.allUnavail.join('\n');
+
+    var html = '';
+
+    // Header
+    html += '<div class="doc-header">' +
+      'แบบเสนอสภาพปัญหาและความต้องการ<br/>' +
+      'เพื่อให้มหาวิทยาลัยราชภัฏเทพสตรี นำองค์ความรู้ไปร่วมพัฒนาพื้นที่<br/>' +
+      'ประจำปีงบประมาณ พ.ศ. ' + fmtText('2571') +
+      '</div>';
+
+    // Instructions
+    if (showInst) {
+      html += '<div class="doc-instructions">' +
+        '<div class="inst-title">คำชี้แจง</div>' +
+        '<ol>' +
+        '<li>แบบฟอร์มนี้ใช้รวบรวมสภาพปัญหาและความต้องการของพื้นที่ เพื่อจัดทำโครงการยุทธศาสตร์มหาวิทยาลัยราชภัฏเพื่อการพัฒนาท้องถิ่น ประจำปีงบประมาณ พ.ศ. ' + fmtText('2571') + ' ใน ' + fmtText('4') + ' ด้าน ได้แก่ เศรษฐกิจ สังคม ทรัพยากรธรรมชาติและสิ่งแวดล้อม และการศึกษา</li>' +
+        '<li>ขอให้เสนอประเด็นที่สอดคล้องกับแผนพัฒนาจังหวัด ด้านละ ' + fmtText('2-3') + ' ประเด็น หรือตามความต้องการของพื้นที่ โดยแต่ละด้านมีตารางประเด็น ' + fmtText('1') + ' ชุด หากมีมากกว่า ' + fmtText('1') + ' ประเด็น ขอให้คัดลอกตารางประเด็นเพิ่ม (เสนอได้ตามความเหมาะสมและข้อมูลที่มี)</li>' +
+        '<li>ขอให้ระบุพื้นที่เป้าหมายถึงระดับหมู่บ้าน/ชุมชน ตำบล อำเภอ และโรงเรียน</li>' +
+        '<li>ตาราง “ข้อมูลประกอบ” ท้ายแต่ละด้าน ขอให้กรอกเท่าที่มีข้อมูล ไม่จำเป็นต้องครบทุกช่อง</li>' +
+        '<li>ช่อง ' + cbSymbol(false) + ' ให้ทำเครื่องหมาย &#10003; ได้มากกว่า ' + fmtText('1') + ' ช่อง</li>' +
+        '<li>จัดส่งแบบฟอร์มทางไปรษณีย์อิเล็กทรอนิกส์ srb.strat@gmail.com เพื่อจังหวัดสระบุรีรวบรวมจัดส่งให้มหาวิทยาลัยราชภัฏเทพสตรี (saraban_dpp@lawasri.tru.ac.th โทรศัพท์ ' + fmtText('0 3642 7502') + ')</li>' +
+        '</ol>' +
+        '</div>';
+    }
+
+    // ===== ส่วนที่ 1 ข้อมูลผู้ให้ข้อมูล =====
+    html += '<div class="sec-title">ส่วนที่ ' + fmtText('1') + ' ข้อมูลผู้ให้ข้อมูล</div>';
+    html += '<table class="form-table">' +
+      '<thead><tr><th style="width:30%;">รายการ</th><th style="width:70%;">ข้อมูล</th></tr></thead>' +
+      '<tbody>' +
+      '<tr><td>จังหวัด</td><td>' +
+        PROVINCE_OPTIONS.map(function(p) {
+          var chk = agencyState.provinces.indexOf(p) !== -1;
+          return '<span class="cb-inline cb-toggle" onclick="toggleArrayField(\'provinces\',\'' + p + '\')">' +
+            '<span class="cb-box">' + cbSymbol(chk) + '</span> ' + escapeHtml(p) + '</span>';
+        }).join('') +
+      '</td></tr>' +
+      '<tr><td>หน่วยงาน</td><td><input type="text" class="edit-input" value="' + escapeHtml(agencyState.agencyName) + '" oninput="bindAgencyInput(\'agencyName\', this.value)" /></td></tr>' +
+      '<tr><td>ชื่อ–สกุล</td><td><input type="text" class="edit-input" placeholder="ระบุชื่อ-สกุลผู้รายงาน (ศธจ.สระบุรี)" value="' + escapeHtml(agencyState.respondentName) + '" oninput="bindAgencyInput(\'respondentName\', this.value)" /></td></tr>' +
+      '<tr><td>ตำแหน่ง</td><td><input type="text" class="edit-input" placeholder="ระบุตำแหน่ง" value="' + escapeHtml(agencyState.position) + '" oninput="bindAgencyInput(\'position\', this.value)" /></td></tr>' +
+      '<tr><td>โทรศัพท์</td><td><input type="text" class="edit-input" value="' + escapeHtml(agencyState.phone) + '" oninput="bindAgencyInput(\'phone\', this.value)" /></td></tr>' +
+      '<tr><td>อีเมล / LINE ID</td><td><input type="text" class="edit-input" placeholder="ระบุอีเมล หรือ LINE ID" value="' + escapeHtml(agencyState.contactEmailLine) + '" oninput="bindAgencyInput(\'contactEmailLine\', this.value)" /></td></tr>' +
+      '</tbody></table>';
+
+    // ===== ส่วนที่ 2 ภาพรวมแผนพัฒนาจังหวัด =====
+    html += '<div class="sec-title">ส่วนที่ ' + fmtText('2') + ' ภาพรวมแผนพัฒนาจังหวัด</div>';
+    html += '<table class="form-table">' +
+      '<thead><tr><th style="width:34%;">หัวข้อ</th><th style="width:66%;">รายละเอียด</th></tr></thead>' +
+      '<tbody>' +
+      '<tr><td>' + fmtText('2.1') + ' ประเด็นการพัฒนาในแผนพัฒนาจังหวัดที่ต้องการให้มหาวิทยาลัยร่วมขับเคลื่อน (ระบุชื่อประเด็นการพัฒนา)</td>' +
+      '<td><textarea class="edit-textarea" rows="3" placeholder="ระบบดึงอัตโนมัติจากคำตอบของโรงเรียน (แก้ไขเพิ่มเติมได้)" oninput="bindAgencyInput(\'overrideSec21\', this.value)">' + escapeHtml(sec21Value) + '</textarea></td></tr>' +
+      '<tr><td>' + fmtText('2.2') + ' พื้นที่ที่จังหวัดให้ความสำคัญเป็นพิเศษ</td><td>' +
+        PRIORITY_AREA_OPTIONS.map(function(opt) {
+          var chk = agencyState.priorityAreas.indexOf(opt) !== -1;
+          return '<div class="cb-item cb-toggle" onclick="toggleArrayField(\'priorityAreas\',\'' + opt + '\')">' +
+            '<span class="cb-box">' + cbSymbol(chk) + '</span><span>' + escapeHtml(opt) + '</span></div>';
+        }).join('') +
+        '<div class="cb-item">' +
+          '<span class="cb-box" onclick="toggleArrayField(\'priorityAreas\',\'__OTHER__\')">' + cbSymbol(agencyState.priorityAreas.indexOf('__OTHER__') !== -1) + '</span>' +
+          '<span>อื่น ๆ (ระบุ) <input type="text" class="inline-input" style="min-width:180px;" value="' + escapeHtml(agencyState.priorityAreaOther) + '" oninput="bindAgencyInput(\'priorityAreaOther\', this.value)" /></span>' +
+        '</div>' +
+      '</td></tr>' +
+      '<tr><td>' + fmtText('2.3') + ' โครงการของหน่วยงานในจังหวัดที่ดำเนินการอยู่แล้วในพื้นที่เดียวกัน (เพื่อทำงานร่วมกัน ไม่ซ้ำซ้อน)</td>' +
+      '<td><textarea class="edit-textarea" rows="2" placeholder="ระบุโครงการที่ ศธจ.สระบุรี ดำเนินการอยู่แล้ว (ถ้ามี)" oninput="bindAgencyInput(\'existingProjects\', this.value)">' + escapeHtml(agencyState.existingProjects) + '</textarea></td></tr>' +
+      '</tbody></table>';
+
+    // ===== ส่วนที่ 3 ประเด็นปัญหาและความต้องการ (3.4 ด้านการศึกษา) =====
+    html += '<div class="sec-title">ส่วนที่ ' + fmtText('3') + ' ประเด็นปัญหาและความต้องการ</div>';
+    html += '<div class="sub-title">' + fmtText('3.4') + ' ด้านการศึกษา</div>';
+
+    // 3.4 ก.
+    issueGroups.forEach(function(g) {
+      html += '<div class="issue-block">';
+      html += '<div class="sub-title" style="font-weight:700;">ก. ประเด็นที่ ' + fmtText(g.number) + '</div>';
+      html += '<table class="form-table">' +
+        '<thead><tr><th style="width:34%;">หัวข้อ</th><th style="width:66%;">รายละเอียด</th></tr></thead>' +
+        '<tbody>';
+
+      // 1) แผนงานย่อยที่เกี่ยวข้อง
+      html += '<tr><td>' + fmtText('1)') + ' แผนงานย่อยที่เกี่ยวข้อง</td><td>' +
+        SUB_PROGRAM_OPTIONS.map(function(sp) {
+          var chk = g.subPrograms.indexOf(sp) !== -1;
+          return '<div class="cb-item"><span class="cb-box">' + cbSymbol(chk) + '</span><span>' + escapeHtml(sp) + '</span></div>';
+        }).join('') +
+        '</td></tr>';
+
+      // 2) ชื่อประเด็นปัญหา
+      html += '<tr><td>' + fmtText('2)') + ' ชื่อประเด็นปัญหา</td><td class="pre-line">' +
+        (g.issueTitle ? fmtText(g.issueTitle) : '&nbsp;') + '</td></tr>';
+
+      // 3) สภาพปัญหาและตัวเลขที่มี
+      html += '<tr><td>' + fmtText('3)') + ' สภาพปัญหาและตัวเลขที่มี<br/><span style="font-size:12pt;">(เช่น ผลการประเมิน RT NT O-NET ครูไม่ครบชั้น และแหล่งข้อมูล)</span></td><td class="pre-line">' +
+        (g.problemDetail ? fmtText(g.problemDetail) : '&nbsp;') + '</td></tr>';
+
+      // 4) สอดคล้องกับประเด็นการพัฒนาของแผนพัฒนาจังหวัด
+      html += '<tr><td>' + fmtText('4)') + ' สอดคล้องกับประเด็นการพัฒนาของแผนพัฒนาจังหวัด</td><td class="pre-line">' +
+        (g.provIssues.length > 0 ? fmtText(g.provIssues.join('\n')) : '&nbsp;') + '</td></tr>';
+
+      // 5) สิ่งที่ต้องการให้มหาวิทยาลัยช่วย
+      html += '<tr><td>' + fmtText('5)') + ' สิ่งที่ต้องการให้มหาวิทยาลัยช่วย</td><td>' +
+        UNI_NEED_OPTIONS.map(function(opt) {
+          var chk = g.uniNeeds.indexOf(opt) !== -1;
+          return '<div class="cb-item"><span class="cb-box">' + cbSymbol(chk) + '</span><span>' + escapeHtml(opt) + '</span></div>';
+        }).join('') +
+        '<div class="cb-item"><span class="cb-box">' + cbSymbol(g.uniNeedsOther.length > 0) + '</span><span>อื่น ๆ ' +
+          (g.uniNeedsOther.length > 0 ? fmtText(g.uniNeedsOther.join(', ')) : '........................') + '</span></div>' +
+        '</td></tr>';
+
+      // 6) ผลที่คาดหวังเมื่อสิ้นปีงบประมาณ
+      html += '<tr><td>' + fmtText('6)') + ' ผลที่คาดหวังเมื่อสิ้นปีงบประมาณ</td><td>' +
+        OUTCOME_OPTIONS.map(function(opt) {
+          var chk = g.outcomes.indexOf(opt) !== -1;
+          return '<div class="cb-item"><span class="cb-box">' + cbSymbol(chk) + '</span><span>' + escapeHtml(opt) + '</span></div>';
+        }).join('') +
+        '<div class="cb-item"><span class="cb-box">' + cbSymbol(g.outcomesOther.length > 0) + '</span><span>อื่น ๆ ' +
+          (g.outcomesOther.length > 0 ? fmtText(g.outcomesOther.join(', ')) : '........................') + '</span></div>' +
+        '</td></tr>';
+
+      // 7) กลุ่มเป้าหมายและจำนวนโดยประมาณ
+      var targetSummary = 'โรงเรียน ' + (g.schoolCount > 0 ? fmtText(g.schoolCount) : '........') +
+        ' &nbsp;&nbsp;ครู ' + (g.teacherCount > 0 ? fmtText(g.teacherCount) : '........') +
+        ' &nbsp;&nbsp;นักเรียน ' + (g.studentCount > 0 ? fmtText(g.studentCount.toLocaleString('en-US')) : '........') +
+        ' &nbsp;&nbsp;ระดับชั้น ' + (g.gradeLevels ? fmtText(g.gradeLevels) : '........');
+      if (g.targetNote) {
+        targetSummary += '<div style="margin-top:2px;font-size:12.5pt;">(รายละเอียดเพิ่มเติม: ' + fmtText(g.targetNote) + ')</div>';
+      }
+      html += '<tr><td>' + fmtText('7)') + ' กลุ่มเป้าหมายและจำนวนโดยประมาณ</td><td>' + targetSummary + '</td></tr>';
+
+      // 8) หน่วยงาน/ภาคี
+      html += '<tr><td>' + fmtText('8)') + ' หน่วยงาน/ภาคีที่พร้อมร่วมดำเนินการ (เช่น สพป. สพม. องค์กรปกครองส่วนท้องถิ่น) และสิ่งที่สนับสนุนได้</td><td class="pre-line">' +
+        (g.partners ? fmtText(g.partners) : '&nbsp;') + '</td></tr>';
+
+      // 9) ผู้ประสานงานในพื้นที่
+      html += '<tr><td>' + fmtText('9)') + ' ผู้ประสานงานในพื้นที่ (ชื่อ ตำแหน่ง โทรศัพท์)</td><td class="pre-line">' +
+        (g.coordinators ? fmtText(g.coordinators) : '&nbsp;') + '</td></tr>';
+
+      html += '</tbody></table></div>';
+    });
+
+    // 3.4 ข. รายชื่อโรงเรียนเป้าหมาย
+    html += '<div class="sub-title' + (usePageBreak ? ' page-break' : '') + '">ข. รายชื่อโรงเรียนเป้าหมาย</div>';
+    html += '<table class="form-table">' +
+      '<thead><tr>' +
+      '<th style="width:6%;">ที่</th>' +
+      '<th style="width:22%;">ชื่อโรงเรียน</th>' +
+      '<th style="width:16%;">สังกัด</th>' +
+      '<th style="width:14%;">ตำบล/อำเภอ</th>' +
+      '<th style="width:13%;">ระดับชั้น<br/>ที่เปิดสอน</th>' +
+      '<th style="width:9%;">จำนวน<br/>นักเรียน</th>' +
+      '<th style="width:8%;">จำนวน<br/>ครู</th>' +
+      '<th style="width:12%;">พร้อมพัฒนาเป็น<br/>โรงเรียนต้นแบบ</th>' +
+      '</tr></thead><tbody>';
+
+    if (activeRows.length === 0) {
+      for (var bi = 1; bi <= 3; bi++) {
+        html += '<tr><td class="center">' + fmtText(bi) + '</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="center"><span class="cb-box">' + cbSymbol(false) + '</span></td></tr>';
+      }
+    } else {
+      activeRows.forEach(function(r, idx) {
+        var small = isSmallSchool(r);
+        var model = isModelReady(r);
+        html += '<tr>' +
+          '<td class="center">' + fmtText(idx + 1) + '</td>' +
+          '<td>' + fmtText(r.School_Name || '') + (small ? '<br/><span class="small-badge">(โรงเรียนขนาดเล็ก)</span>' : '') + '</td>' +
+          '<td>' + fmtText(r.Affiliation || '') + '</td>' +
+          '<td>' + fmtText(r.Subdistrict_District || '') + '</td>' +
+          '<td class="center">' + fmtText(r.Grade_Levels || '') + '</td>' +
+          '<td class="center">' + fmtText(r.Student_Count !== '' ? Number(r.Student_Count).toLocaleString('en-US') : '-') + '</td>' +
+          '<td class="center">' + fmtText(r.Teacher_Count !== '' ? Number(r.Teacher_Count).toLocaleString('en-US') : '-') + '</td>' +
+          '<td class="center"><span class="cb-box">' + cbSymbol(model) + '</span></td>' +
+          '</tr>';
+      });
+      html += '<tr class="summary-row">' +
+        '<td colspan="5" class="right">รวมทั้งสิ้น ' + fmtText(activeRows.length) + ' โรงเรียน (โรงเรียนขนาดเล็ก ≤ ' + fmtText('120') + ' คน จำนวน ' + fmtText(derived.smallCount) + ' โรงเรียน)</td>' +
+        '<td class="center">' + fmtText(derived.totalStudents.toLocaleString('en-US')) + '</td>' +
+        '<td class="center">' + fmtText(derived.totalTeachers.toLocaleString('en-US')) + '</td>' +
+        '<td class="center">' + fmtText(derived.modelCount) + ' แห่ง</td>' +
+        '</tr>';
+    }
+    html += '</tbody></table>';
+    html += '<div class="small-note"><strong>หมายเหตุ :</strong> ใช้จำนวนนักเรียนจำแนกโรงเรียนขนาดเล็ก (ไม่เกิน ' + fmtText('120') + ' คน)</div>';
+
+    // 3.4 ค. ผลการประเมิน
+    html += '<div class="sub-title">ค. ข้อมูลประกอบ: ผลการประเมินที่มีอยู่ของโรงเรียนเป้าหมาย (กรอกเท่าที่มี)</div>';
+    html += '<table class="form-table">' +
+      '<thead><tr>' +
+      '<th style="width:24%;">ชื่อโรงเรียน</th>' +
+      '<th style="width:22%;">การประเมิน<br/>(RT NT O-NET หรืออื่น ๆ)</th>' +
+      '<th style="width:12%;">ปีการศึกษา</th>' +
+      '<th style="width:42%;">ผลที่ได้</th>' +
+      '</tr></thead><tbody>';
+
+    if (derived.evalRecords.length === 0) {
+      for (var ci = 0; ci < 2; ci++) {
+        html += '<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>';
+      }
+    } else {
+      derived.evalRecords.forEach(function(rec) {
+        html += '<tr>' +
+          '<td>' + fmtText(rec.school) + '</td>' +
+          '<td class="center">' + fmtText(rec.type) + '</td>' +
+          '<td class="center">' + fmtText(rec.year) + '</td>' +
+          '<td>' + fmtText(rec.result) + '</td>' +
+          '</tr>';
+      });
+    }
+    html += '</tbody></table>';
+
+    // 3.4 ง. ปัญหาในชุมชน (วิศวกรสังคม)
+    html += '<div class="sub-title">ง. ข้อมูลเฉพาะด้าน: ปัญหาในชุมชนที่ต้องการให้นักศึกษา (วิศวกรสังคม) ลงไปร่วมแก้</div>';
+    html += '<table class="form-table">' +
+      '<thead><tr>' +
+      '<th style="width:40%;">ปัญหา</th>' +
+      '<th style="width:35%;">หมู่บ้าน/ชุมชน ตำบล อำเภอ</th>' +
+      '<th style="width:25%;">ช่วงเวลาที่สะดวกให้ลงพื้นที่</th>' +
+      '</tr></thead><tbody>';
+
+    if (derived.socialEngRows.length === 0) {
+      for (var di = 0; di < 2; di++) {
+        html += '<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>';
+      }
+    } else {
+      derived.socialEngRows.forEach(function(r) {
+        var issues = splitPipes(r.SocialEng_Issues);
+        var probText = valOrEmpty(r.SocialEng_Problem);
+        if (r.School_Name) {
+          probText = (probText ? probText : '(ไม่ระบุรายละเอียดปัญหา)') + '\n[เสนอโดย: ' + r.School_Name + ']';
+        }
+        if (issues.length > 0) {
+          probText += '\n(สอดคล้อง: ' + issues.map(function(x) { return x.split(':')[0]; }).join(', ') + ')';
+        }
+        html += '<tr>' +
+          '<td class="pre-line">' + fmtText(probText) + '</td>' +
+          '<td>' + fmtText(valOrEmpty(r.SocialEng_Area) || '-') + '</td>' +
+          '<td class="center">' + fmtText(valOrEmpty(r.SocialEng_Time) || '-') + '</td>' +
+          '</tr>';
+      });
+    }
+    html += '</tbody></table>';
+
+    // ===== ส่วนที่ 4 ความพร้อมในการร่วมติดตามผล =====
+    html += '<div class="sec-title' + (usePageBreak ? ' page-break' : '') + '">ส่วนที่ ' + fmtText('4') + ' ความพร้อมในการร่วมติดตามผล</div>';
+    html += '<div style="margin-bottom:4px;font-size:13.5pt;">มหาวิทยาลัยต้องวัดผลก่อนและหลังดำเนินโครงการ จึงขอทราบความพร้อมของพื้นที่และหน่วยงาน</div>';
+    html += '<table class="form-table">' +
+      '<thead><tr><th style="width:42%;">รายการ</th><th style="width:58%;">ความพร้อม</th></tr></thead>' +
+      '<tbody>';
+
+    // 4.1
+    html += '<tr><td>' + fmtText('4.1') + ' ให้มหาวิทยาลัยเก็บข้อมูลก่อนและหลังดำเนินโครงการในพื้นที่เป้าหมาย (เช่น รายได้ครัวเรือน ความสุขมวลรวมของหมู่บ้าน พฤติกรรมสุขภาพ)</td><td>' +
+      FOLLOWUP_OPTIONS.map(function(opt) {
+        var chk = sec41Selected.indexOf(opt) !== -1;
+        var extra = '';
+        if (opt === 'ยินดีบางพื้นที่') {
+          extra = ' (ระบุ) <input type="text" class="inline-input" style="min-width:150px;" value="' + escapeHtml(sec41Areas) + '" oninput="bindAgencyInput(\'overrideSec41Areas\', this.value)" />';
+        }
+        return '<div class="cb-item">' +
+          '<span class="cb-box cb-toggle" onclick="toggleDerivedArrayField(\'overrideSec41\',\'' + opt + '\')">' + cbSymbol(chk) + '</span>' +
+          '<span>' + escapeHtml(opt) + extra + '</span></div>';
+      }).join('') +
+      '</td></tr>';
+
+    // 4.2
+    html += '<tr><td>' + fmtText('4.2') + ' ฐานข้อมูลของหน่วยงานที่ให้มหาวิทยาลัยใช้ประกอบได้ (เช่น จปฐ. กชช. ' + fmtText('2') + 'ค ข้อมูลสุขภาพ ข้อมูลโรงเรียน)</td>' +
+      '<td><textarea class="edit-textarea" rows="2" oninput="bindAgencyInput(\'overrideSec42\', this.value)">' + escapeHtml(sec42Value) + '</textarea></td></tr>';
+
+    // 4.3
+    html += '<tr><td>' + fmtText('4.3') + ' สิ่งที่หน่วยงานสนับสนุนได้</td><td>' +
+      SUPPORT_OPTIONS.map(function(opt) {
+        var chk = sec43Selected.indexOf(opt) !== -1;
+        return '<div class="cb-item">' +
+          '<span class="cb-box cb-toggle" onclick="toggleDerivedArrayField(\'overrideSec43\',\'' + opt + '\')">' + cbSymbol(chk) + '</span>' +
+          '<span>' + escapeHtml(opt) + '</span></div>';
+      }).join('') +
+      '<div class="cb-item">' +
+        '<span class="cb-box cb-toggle" onclick="toggleDerivedArrayField(\'overrideSec43\',\'__OTHER__\')">' + cbSymbol(sec43Selected.indexOf('__OTHER__') !== -1) + '</span>' +
+        '<span>อื่น ๆ <input type="text" class="inline-input" style="min-width:170px;" value="' + escapeHtml(agencyState.sec43Other) + '" oninput="bindAgencyInput(\'sec43Other\', this.value)" /></span>' +
+      '</div>' +
+      '</td></tr>';
+
+    // 4.4
+    html += '<tr><td>' + fmtText('4.4') + ' ช่วงเวลาที่ไม่สะดวกให้ลงพื้นที่ (เช่น ฤดูเก็บเกี่ยว เทศกาล)</td>' +
+      '<td><textarea class="edit-textarea" rows="2" oninput="bindAgencyInput(\'overrideSec44\', this.value)">' + escapeHtml(sec44Value) + '</textarea></td></tr>';
+
+    html += '</tbody></table>';
+
+    // ===== ส่วนที่ 5 ข้อเสนอแนะเพิ่มเติม & ลงชื่อ =====
+    html += '<div class="sec-title">ส่วนที่ ' + fmtText('5') + ' ข้อเสนอแนะเพิ่มเติม (ระบุได้นอกเหนือจาก ' + fmtText('4') + ' ส่วนข้างต้น)</div>';
+    html += '<div class="suggest-lines">' +
+      '<textarea class="edit-textarea" rows="4" style="min-height:92px;border:1px dotted #64748b;" placeholder="ระบุข้อเสนอแนะเพิ่มเติม (ถ้ามี)..." oninput="bindAgencyInput(\'suggestions\', this.value)">' + escapeHtml(agencyState.suggestions) + '</textarea>' +
+      '</div>';
+
+    var displaySignerName = agencyState.signerName || agencyState.respondentName || '';
+    var displaySignerPos = agencyState.signerPosition || agencyState.position || '';
+
+    html += '<div class="sig-block">' +
+      '<div class="sig-row">ลงชื่อ ...................................................... ผู้ให้ข้อมูล</div>' +
+      '<div class="sig-row">( <input type="text" id="inp-signerName" class="inline-input" style="text-align:center;min-width:190px;" placeholder="ชื่อ-สกุลผู้ลงนาม" value="' + escapeHtml(displaySignerName) + '" oninput="this.dataset.touched=\'1\';bindAgencyInput(\'signerName\', this.value)" /> )</div>' +
+      '<div class="sig-row">ตำแหน่ง <input type="text" id="inp-signerPosition" class="inline-input" style="text-align:center;min-width:185px;" placeholder="ตำแหน่ง" value="' + escapeHtml(displaySignerPos) + '" oninput="this.dataset.touched=\'1\';bindAgencyInput(\'signerPosition\', this.value)" /></div>' +
+      '<div class="sig-row">วันที่ <input type="text" class="inline-input" style="text-align:center;min-width:34px;width:40px;" value="' + escapeHtml(agencyState.signDay) + '" oninput="bindAgencyInput(\'signDay\', this.value)" />' +
+      ' เดือน <input type="text" class="inline-input" style="text-align:center;min-width:100px;width:110px;" value="' + escapeHtml(agencyState.signMonth) + '" oninput="bindAgencyInput(\'signMonth\', this.value)" />' +
+      ' พ.ศ. <input type="text" class="inline-input" style="text-align:center;min-width:52px;width:58px;" value="' + escapeHtml(agencyState.signYear) + '" oninput="bindAgencyInput(\'signYear\', this.value)" /></div>' +
+      '</div>';
+
+    document.getElementById('reportPaper').innerHTML = html;
+  }
+
+  // ===== Export to Microsoft Word (.doc) =====
+  function buildCleanWordHtml() {
+    var paperClone = document.getElementById('reportPaper').cloneNode(true);
+
+    // Replace every input/textarea with static printable text so Word renders cleanly
+    var srcInputs = document.getElementById('reportPaper').querySelectorAll('input, textarea');
+    var dstInputs = paperClone.querySelectorAll('input, textarea');
+    for (var i = 0; i < srcInputs.length; i++) {
+      var val = srcInputs[i].value || '';
+      var isTextarea = srcInputs[i].tagName.toLowerCase() === 'textarea';
+      var span = document.createElement('span');
+      if (isTextarea) {
+        span.style.whiteSpace = 'pre-line';
+        span.textContent = val || ' ';
+      } else {
+        span.textContent = val || '........................';
+      }
+      if (dstInputs[i] && dstInputs[i].parentNode) {
+        dstInputs[i].parentNode.replaceChild(span, dstInputs[i]);
+      }
+    }
+
+    // Apply inline table borders & styles directly so MS Word respects them reliably
+    paperClone.querySelectorAll('table.form-table').forEach(function(tbl) {
+      tbl.setAttribute('border', '1');
+      tbl.setAttribute('cellspacing', '0');
+      tbl.setAttribute('cellpadding', '5');
+      tbl.style.width = '100%';
+      tbl.style.borderCollapse = 'collapse';
+      tbl.style.fontFamily = "'TH Sarabun New', 'Sarabun', sans-serif";
+      tbl.style.fontSize = '14pt';
+    });
+    paperClone.querySelectorAll('table.form-table th').forEach(function(th) {
+      th.style.border = '1px solid #000';
+      th.style.backgroundColor = '#e5e7eb';
+      th.style.fontWeight = 'bold';
+      th.style.textAlign = 'center';
+      th.style.verticalAlign = 'middle';
+      th.style.padding = '5px 6px';
+    });
+    paperClone.querySelectorAll('table.form-table td').forEach(function(td) {
+      td.style.border = '1px solid #000';
+      td.style.padding = '4px 6px';
+      td.style.verticalAlign = 'top';
+    });
+    paperClone.querySelectorAll('table.form-table tr.summary-row td').forEach(function(td) {
+      td.style.backgroundColor = '#f3f4f6';
+      td.style.fontWeight = 'bold';
+    });
+
+    // Insert clean Word page breaks where .page-break exists
+    paperClone.querySelectorAll('.page-break').forEach(function(el) {
+      var br = document.createElement('br');
+      br.setAttribute('clear', 'all');
+      br.style.pageBreakBefore = 'always';
+      el.parentNode.insertBefore(br, el);
+    });
+
+    // Convert flex checkbox items into clean block lines for Word
+    paperClone.querySelectorAll('.cb-item').forEach(function(el) {
+      el.style.display = 'block';
+      el.style.margin = '2pt 0';
+    });
+    paperClone.querySelectorAll('.cb-inline').forEach(function(el) {
+      el.style.display = 'inline';
+      el.style.marginRight = '14pt';
+    });
+
+    var wordDoc =
+      '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+      'xmlns:w="urn:schemas-microsoft-com:office:word" ' +
+      'xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head><meta charset="utf-8" />' +
+      '<title>แบบเสนอสภาพปัญหาและความต้องการ_มรภเทพสตรี_2571_ศธจสระบุรี</title>' +
+      '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
+      '<style>' +
+      '@page WordSection1 { size: 210mm 297mm; margin: 15mm 16mm 15mm 16mm; mso-header-margin: 10mm; mso-footer-margin: 10mm; }' +
+      'div.WordSection1 { page: WordSection1; }' +
+      'body { font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif; font-size: 14.5pt; line-height: 1.25; color: #000; }' +
+      '.doc-header { text-align: center; font-weight: bold; font-size: 16pt; margin-bottom: 10pt; }' +
+      '.doc-instructions { font-size: 13pt; border: 1px solid #999; padding: 6pt 8pt; margin-bottom: 10pt; }' +
+      '.doc-instructions ol { margin: 2pt 0 0; padding-left: 18pt; }' +
+      '.sec-title { font-weight: bold; font-size: 15pt; margin: 12pt 0 4pt; }' +
+      '.sub-title { font-weight: bold; font-size: 14.5pt; margin: 10pt 0 4pt; }' +
+      '.center { text-align: center; }' +
+      '.right { text-align: right; }' +
+      '.pre-line { white-space: pre-line; }' +
+      '.small-note { font-size: 12.5pt; margin: 3pt 0 8pt; }' +
+      '.small-badge { font-size: 11pt; color: #92400e; font-weight: bold; }' +
+      '.sig-block { margin-top: 24pt; margin-left: 42%; text-align: center; font-size: 14pt; line-height: 1.5; }' +
+      '.cb-box { font-family: "Segoe UI Symbol", "DejaVu Sans", "Sarabun", sans-serif; font-size: 13pt; }' +
+      '.summary-row td { font-weight: bold; background-color: #f3f4f6; }' +
+      '</style></head>' +
+      '<body><div class="WordSection1">' + paperClone.innerHTML + '</div></body></html>';
+
+    return wordDoc;
+  }
+
+  function exportToWord() {
+    var html = buildCleanWordHtml();
+    var blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var today = new Date();
+    var stamp = today.getFullYear() + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0');
+    a.href = url;
+    a.download = 'แบบรายงานด้านการศึกษา_มรภเทพสตรี2571_ศธจสระบุรี_' + stamp + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 200);
+  }
+
+  // ===== Boot =====
+  renderReport();
+  loadFromDatabase();
+</script>
+</body>
+</html>
