@@ -15,10 +15,12 @@
     :root { --primary: #1e3a8a; --accent: #0f766e; --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --danger: #b91c1c; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Prompt', 'Sarabun', sans-serif; background: var(--bg); color: #0f172a; line-height: 1.5; }
-    .wrap { max-width: 1020px; margin: 24px auto; padding: 0 16px 48px; }
+    button { font-family: inherit; }
+    .wrap { max-width: 1040px; margin: 24px auto; padding: 0 16px 48px; }
     .hero { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; padding: 24px; border-radius: 14px; margin-bottom: 16px; }
-    .hero h1 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.4; }
-    .hero p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.95; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.45; text-wrap: balance; }
+    .hero p { margin: 4px 0 0; font-size: clamp(0.84rem, 1.35vw, 0.92rem); opacity: 0.95; text-wrap: balance; }
+    .nowrap { white-space: nowrap; }
     .card { background: var(--card); border-radius: 14px; padding: 22px; border: 1px solid var(--border); margin-bottom: 16px; }
     h2 { margin: 0 0 14px; font-size: 1.1rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
     .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -65,7 +67,19 @@
     .msg.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; display: block; }
     .msg.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; display: block; }
     .msg a { color: #166534; font-weight: 600; }
-    .swal2-popup { font-family: 'Prompt', 'Sarabun', sans-serif !important; border-radius: 14px !important; }
+    .swal2-container,
+    .swal2-popup,
+    .swal2-title,
+    .swal2-html-container,
+    .swal2-styled,
+    .swal2-actions button,
+    .swal2-confirm,
+    .swal2-cancel {
+      font-family: 'Prompt', 'Sarabun', sans-serif !important;
+    }
+    .swal2-popup { border-radius: 14px !important; }
+    .swal2-title { font-weight: 600 !important; }
+    .swal2-styled { font-weight: 500 !important; border-radius: 9px !important; }
     .swal-list { text-align: left; margin: 10px 0 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.6; max-height: 220px; overflow-y: auto; }
     @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) {
@@ -76,8 +90,8 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <h1>แบบเสนอสภาพปัญหาและความต้องการด้านการศึกษา (มรภ.เทพสตรี) ประจำปีงบประมาณ พ.ศ. ๒๕๗๑</h1>
-    <p>สำหรับโรงเรียนเอกชนในสังกัดสำนักงานศึกษาธิการจังหวัดสระบุรี (เชื่อมโยงแผนพัฒนาจังหวัดสระบุรี ฉบับทบทวน พ.ศ. ๒๕๗๐)</p>
+    <h1>แบบเสนอสภาพปัญหาและความต้องการด้านการศึกษา <span class="nowrap">(มรภ.เทพสตรี)</span> <span class="nowrap">ประจำปีงบประมาณ</span> <span class="nowrap">พ.ศ.&nbsp;2571</span></h1>
+    <p>สำหรับโรงเรียนเอกชนในสังกัดสำนักงานศึกษาธิการจังหวัดสระบุรี (เชื่อมโยงแผนพัฒนาจังหวัดสระบุรี <span class="nowrap">ฉบับทบทวน พ.ศ.&nbsp;2570)</span></p>
   </header>
 
   <main>
@@ -658,22 +672,17 @@
         btn.removeAttribute('aria-busy');
         btn.textContent = 'บันทึกข้อมูลเข้า Google Sheets';
         var subId = res && res.submissionId ? res.submissionId : '-';
-        var sheetUrl = res && res.sheetUrl && res.sheetUrl.indexOf('https://') === 0 ? res.sheetUrl : '';
 
         if (typeof Swal !== 'undefined') {
-          var html = '<p style="margin:0 0 8px;">รหัสอ้างอิง: <b>' + escapeHtml(subId) + '</b></p>';
-          if (sheetUrl) {
-            html += '<p style="margin:0;"><a href="' + escapeHtml(sheetUrl) + '" target="_blank" rel="noopener noreferrer" style="color:#0f766e; font-weight:600;">เปิดฐานข้อมูล Google Sheets</a></p>';
-          }
           Swal.fire({
             icon: 'success',
             title: 'บันทึกข้อมูลสำเร็จ',
-            html: html,
+            html: '<p style="margin:0;">รหัสอ้างอิง: <b>' + escapeHtml(subId) + '</b></p>',
             confirmButtonText: 'ตกลง',
             confirmButtonColor: '#0f766e'
           });
         } else {
-          showMessage('ok', 'บันทึกสำเร็จ รหัสอ้างอิง: ' + subId, sheetUrl, 'เปิดฐานข้อมูล Google Sheets');
+          showMessage('ok', 'บันทึกสำเร็จ รหัสอ้างอิง: ' + subId);
         }
 
         document.getElementById('surveyForm').reset();
